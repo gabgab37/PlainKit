@@ -67,6 +67,8 @@ data class Recipe(
     /** Within each list row: which node is the title and which the secondary line. */
     val itemTitle: Selector? = null,
     val itemSecondary: Selector? = null,
+    /** Regex splitting a row described in one string into title and secondary line. */
+    val itemSplit: Regex? = null,
     /** In order; the first two shown found on the screen go in the action bar. */
     val actions: List<RecipeAction> = emptyList(),
     val options: List<RecipeAction> = emptyList(),

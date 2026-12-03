@@ -1,0 +1,19 @@
+[
+  {
+    "name": "Telegram: chats and settings",
+    "packages": ["org.telegram.messenger", "org.telegram.messenger.web"],
+    "itemSplit": "\\n|\\. "
+  },
+  {
+    "name": "Telegram: conversation",
+    "packages": ["org.telegram.messenger", "org.telegram.messenger.web"],
+    "priority": 5,
+    "whenPresent": ["class:EditText"],
+    "actions": [
+      { "select": "desc:Send", "tone": "secondary" },
+      { "select": "desc:Invia", "tone": "secondary" },
+      { "select": "desc:送信", "tone": "secondary" }
+    ],
+    "options": ["desc:Attach media", "desc:Allega file", "desc:添付", "desc:Emoji, stickers, and GIFs"]
+  }
+]

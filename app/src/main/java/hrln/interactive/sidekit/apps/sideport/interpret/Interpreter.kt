@@ -272,7 +272,11 @@ object Interpreter {
         fun emitPressable(n: UiNode, out: MutableList<Block>, inList: Boolean) {
             val titleNode = recipe?.itemTitle?.let { sel -> n.find(sel::matches) }
             val secondaryNode = recipe?.itemSecondary?.let { sel -> n.find(sel::matches) }
-            val texts = n.texts()
+            // Apps that draw rows themselves (Telegram) describe a whole row in one string: split it.
+            val texts = n.texts().let { t ->
+                val split = recipe?.itemSplit
+                if (split == null || titleNode != null || t.size != 1) t else t[0].split(split).map { it.trim() }.filter { it.isNotEmpty() }
+            }
             val title = titleNode?.label ?: texts.firstOrNull()
             if (title == null) { unlabelled++; return }
             val checkNode = if (n.checkable) n else n.find { it.checkable }
