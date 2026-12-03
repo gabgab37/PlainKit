@@ -32,10 +32,9 @@ class OnboardingTest {
         context.getSharedPreferences("sidekit_settings", Context.MODE_PRIVATE).edit().clear().commit()
         prefs.setupStep = step
         compose.setContent {
-            val colour = rememberCaseColour(prefs)
             val scope = rememberCoroutineScope()
             val keypad = remember { Keypad.forTesting(scope, T9Words.Empty, module) }
-            SidekitTheme(colors = colour?.palette() ?: SidekitColors()) {
+            SidekitTheme {
                 SidekitCanvas(keypad = keypad) { OnboardingScreen(onFinish = { finished = true }) }
             }
         }
@@ -52,9 +51,9 @@ class OnboardingTest {
         compose.onNodeWithText("Next").performClick()
         assertEquals(1, prefs.setupStep)
         assertFalse(prefs.setupComplete)
-        compose.onNodeWithContentDescription("Lime").performClick()
-        assertEquals(CaseColour.Lime, prefs.caseColour)
-        shot("02-colour")
+        compose.onNodeWithText("Qin black").performClick()
+        assertEquals(ThemeMode.QinBlack, prefs.themeMode)
+        shot("02-theme")
         compose.onNodeWithText("Next").performClick()
         compose.onNodeWithText("List").performClick()
         assertTrue(prefs.listLayout)

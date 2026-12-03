@@ -54,7 +54,6 @@ fun NavGraphBuilder.settingsGraph(nav: NavHostController) {
     composable("${SubApp.Settings.route}/hidden-apps") { HiddenAppsScreen { nav.popBackStack() } }
     composable("${SubApp.Settings.route}/system") { SystemSettingsScreen { nav.popBackStack() } }
     composable("${SubApp.Settings.route}/setup") { OnboardingScreen(onFinish = { nav.popBackStack() }, replay = true) }
-    composable("${SubApp.Settings.route}/case-colour") { CaseColourScreen { nav.popBackStack() } }
     composable("${SubApp.Settings.route}/arrange") { ArrangeHomeScreen { nav.popBackStack() } }
     composable("${SubApp.Settings.route}/language") { LanguageScreen { nav.popBackStack() } }
     composable("${SubApp.Settings.route}/about") { AboutScreen { nav.popBackStack() } }

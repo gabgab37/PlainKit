@@ -6,7 +6,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
-import hrln.interactive.sidekit.design.theme.CaseColour
+import hrln.interactive.sidekit.design.theme.ThemeMode
 import hrln.interactive.sidekit.ui.SidekitPreviewFrame
 import org.junit.Assert.*
 import org.junit.Rule
@@ -27,38 +27,15 @@ class SettingsUiTest {
         compose.onNodeWithText(text).assertIsDisplayed()
     }
 
-    @Test fun `case swatches update the theme selection and saved preference`() {
+    @Test fun `theme row cycles through every theme and saves it`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val prefs = SidekitPreferences(context)
-        prefs.caseColour = null
-        var renderedColour = androidx.compose.ui.graphics.Color.Unspecified
-        compose.setContent {
-            val selected = rememberCaseColour(prefs)
-            hrln.interactive.sidekit.design.theme.SidekitTheme(
-                colors = selected?.palette() ?: hrln.interactive.sidekit.design.theme.SidekitColors()
-            ) {
-                renderedColour = hrln.interactive.sidekit.design.theme.SidekitTheme.colors.primaryA1
-                hrln.interactive.sidekit.design.canvas.SidekitCanvas { CaseColourScreen {} }
-            }
-        }
+        prefs.themeMode = ThemeMode.System
+        compose.setContent { hrln.interactive.sidekit.design.canvas.SidekitCanvas { SettingsHome(onHome = {}, onAbout = {}) } }
         compose.mainClock.advanceTimeBy(1000)
-        val expected = listOf(0xFFA2F49F, 0xFFF68A02, 0xFF82C7F3, 0xFFF575D1, 0xFF90C190, 0xFFAE99D1)
-        CaseColour.entries.forEachIndexed { index, colour ->
-            compose.onNodeWithContentDescription(colour.label).performClick()
-            compose.onNodeWithContentDescription(colour.label).assertIsSelected()
-            CaseColour.entries.filter { it != colour }.forEach {
-                compose.onNodeWithContentDescription(it.label).assertIsNotSelected()
-            }
-            compose.runOnIdle {
-                assertEquals(androidx.compose.ui.graphics.Color(expected[index]), renderedColour)
-                assertEquals(colour, SidekitPreferences(context).caseColour)
-            }
-        }
-        compose.onRoot().captureRoboImage("/tmp/sidekit-case-colour.png")
-        compose.onNodeWithContentDescription("Original blue").performScrollTo().performClick()
-        compose.runOnIdle {
-            assertNull(SidekitPreferences(context).caseColour)
-            assertEquals(androidx.compose.ui.graphics.Color(0xFF2C65E0), renderedColour)
+        listOf(ThemeMode.Light, ThemeMode.Dark, ThemeMode.QinWhite, ThemeMode.QinBlack, ThemeMode.System).forEach { next ->
+            compose.onNodeWithText("Theme").performClick()
+            compose.runOnIdle { assertEquals(next, SidekitPreferences(context).themeMode) }
         }
     }
 
