@@ -58,7 +58,7 @@ internal object SidekitIndication : IndicationNodeFactory {
             drawContent()
             val f = focus.value
             if (f > 0f) drawFocusRing(f)
-            if (pressed) drawRect(Color.White.copy(alpha = 0.12f))
+            if (pressed) drawRect(SidekitFocus.ring.copy(alpha = 0.12f))
         }
     }
 
@@ -69,7 +69,7 @@ internal object SidekitIndication : IndicationNodeFactory {
 fun DrawScope.drawFocusRing(progress: Float, cornerRadius: Float = SidekitFocus.cornerRadius.toPx()) {
     val outer = minOf(cornerRadius, size.minDimension / 2)
     // Rounded, not a plain rect: surfaces that don't clip (action bar buttons) would show corners.
-    drawRoundRect(Color.White.copy(alpha = SidekitFocus.LIFT_ALPHA * progress), cornerRadius = CornerRadius(outer))
+    drawRoundRect(SidekitFocus.ring.copy(alpha = SidekitFocus.LIFT_ALPHA * progress), cornerRadius = CornerRadius(outer))
     val width = SidekitFocus.ringWidth.toPx()
     val inset = width / 2
     val radius = (outer - inset).coerceAtLeast(0f)
@@ -84,8 +84,10 @@ fun DrawScope.drawFocusRing(progress: Float, cornerRadius: Float = SidekitFocus.
 
 /** Focus ring tokens. */
 object SidekitFocus {
-    val ring = Color.White
+    /** The theme's content colour, set by [SidekitTheme]: white on dark, near black on light. */
+    var ring = Color.White
+        internal set
     val ringWidth = 5.dp
-    val cornerRadius = 36.dp
+    val cornerRadius = ITEM_RADIUS
     const val LIFT_ALPHA = 0.10f
 }

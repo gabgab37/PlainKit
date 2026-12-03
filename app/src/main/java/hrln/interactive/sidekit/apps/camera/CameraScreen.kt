@@ -147,7 +147,7 @@ fun CameraScreen(
 
 @Composable
 private fun Viewfinder(flashOn: Boolean, onToggleFlash: () -> Unit, onStart: (TextureView) -> Unit, onSurface: (TextureView, Int, Int) -> Unit, onStop: () -> Unit, modifier: Modifier) {
-    Box(modifier.clip(SidekitTheme.shapes.item).background(SidekitTheme.colors.dark)) {
+    Box(modifier.clip(SidekitTheme.shapes.item).background(androidx.compose.ui.graphics.Color.Black)) {
         AndroidView(factory = { context ->
             TextureView(context).apply {
                 surfaceTextureListener = object : TextureView.SurfaceTextureListener {

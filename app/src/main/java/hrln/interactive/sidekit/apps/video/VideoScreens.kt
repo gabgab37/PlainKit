@@ -192,7 +192,7 @@ fun VideoPlayerScreen(player: VideoPlayer, onBack: () -> Unit) {
     Box(
         Modifier
             .fillMaxSize()
-            .background(SidekitTheme.colors.dark)
+            .background(androidx.compose.ui.graphics.Color.Black)
             .testTag(VideoTags.PLAYER)
             .focusRequester(focus)
             .onKeyEvent { event ->

@@ -1,5 +1,7 @@
 package hrln.interactive.sidekit.design.theme
 
+import hrln.interactive.sidekit.design.components.LocalSidekitContentColor
+
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
@@ -25,12 +27,14 @@ fun SidekitTheme(
 ) {
     // Default action labels are built outside composition; they read the current language here.
     SidekitStrings.attach(LocalContext.current.resources)
+    SidekitFocus.ring = colors.light
     CompositionLocalProvider(
         LocalSidekitColors provides colors,
         LocalSidekitTypography provides typography,
         LocalSidekitSpacing provides spacing,
         LocalSidekitShapes provides shapes,
         LocalIndication provides SidekitIndication,
+        LocalSidekitContentColor provides colors.light,
         LocalTextSelectionColors provides TextSelectionColors(colors.emphasisA2, colors.emphasisA2.copy(alpha = 0.4f)),
         content = content
     )

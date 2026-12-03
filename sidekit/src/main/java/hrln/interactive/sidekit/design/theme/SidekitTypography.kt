@@ -18,8 +18,9 @@ val Inter = FontFamily(
     Font(R.font.sk_inter_display_medium, FontWeight.Medium)
 )
 
+/** The system font (Roboto on Dumber OS), as Android 14 and the projected apps use. */
 private fun inter(size: Int, lineHeight: Int) = TextStyle(
-    fontFamily = Inter,
+    fontFamily = FontFamily.Default,
     fontWeight = FontWeight.Normal,
     fontSize = size.sp,
     lineHeight = lineHeight.sp

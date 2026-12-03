@@ -55,7 +55,7 @@ data class SidekitSpacing(
 
 @Immutable
 data class SidekitShapes(
-    val item: RoundedCornerShape = RoundedCornerShape(36.dp),
+    val item: RoundedCornerShape = RoundedCornerShape(ITEM_RADIUS),
     val actionButton: RoundedCornerShape = RoundedCornerShape(48.dp),
     val control: RoundedCornerShape = RoundedCornerShape(12.dp),
     /**
@@ -64,3 +64,6 @@ data class SidekitShapes(
      */
     val artwork: RoundedCornerShape = RoundedCornerShape(24.dp)
 )
+
+/** Material 3 large shape (16dp) on the 480-wide canvas. Shared with the focus ring. */
+val ITEM_RADIUS = 22.dp

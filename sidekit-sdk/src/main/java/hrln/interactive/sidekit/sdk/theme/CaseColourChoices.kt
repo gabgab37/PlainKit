@@ -45,7 +45,7 @@ fun LazyListScope.caseColourChoices(selected: CaseColour?, choose: (CaseColour?)
                         val label = colour?.displayLabel() ?: original
                         Box(
                             Modifier.weight(1f).height(88.dp)
-                                .border(if (active) 3.dp else 0.dp, if (active) Color.White else Color.Transparent, SidekitTheme.shapes.item)
+                                .border(if (active) 3.dp else 0.dp, if (active) SidekitTheme.colors.light else Color.Transparent, SidekitTheme.shapes.item)
                                 .padding(6.dp)
                                 .clip(SidekitTheme.shapes.item)
                                 .background(swatch)
