@@ -29,8 +29,11 @@ fun SidekitAppHost(
     val spacing = remember(config.compact) {
         if (config.compact) SidekitSpacing.Compact else SidekitSpacing()
     }
+    val context = LocalContext.current
+    val dark = isSystemInDarkTheme()
+    val colors = remember(config.mode, dark) { config.mode.colors(context, dark) }
     SidekitTheme(
-        colors = config.mode.colors(LocalContext.current, isSystemInDarkTheme()),
+        colors = colors,
         spacing = spacing
     ) {
         SidekitCanvas(chrome = chrome, keypad = keypad, uiScale = config.uiScale) { content() }
