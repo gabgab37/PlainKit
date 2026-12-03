@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- First-run setup (also Settings → Setup & keypad tour). -->
 <resources>
-    <string name="onboarding_title_hello">Hallo, Sidekit</string>
+    <string name="onboarding_title_hello">Hallo, Plainkit</string>
     <string name="onboarding_title_yours">Mach es zu deinem</string>
     <string name="onboarding_title_home">Dein Startbildschirm</string>
     <string name="onboarding_title_apps">Wähle deine Apps</string>
@@ -22,11 +22,11 @@
 
     <string name="onboarding_hello_title">Ein Zuhause, das zu dir passt</string>
     <string name="onboarding_hello_body">Wähle Farben, Layout und Steuerung. Deine Auswahl wird sofort gespeichert.</string>
-    <string name="onboarding_is_home">Sidekit ist deine Start-App ✓</string>
+    <string name="onboarding_is_home">Plainkit ist deine Start-App ✓</string>
     <string name="onboarding_set_home">Als Start-App festlegen</string>
-    <string name="onboarding_set_home_reason">Drücke Home, um zu Sidekit zurückzukehren.</string>
+    <string name="onboarding_set_home_reason">Drücke Home, um zu Plainkit zurückzukehren.</string>
     <string name="onboarding_home_title">Immer nur einen Druck entfernt</string>
-    <string name="onboarding_home_body">Wähle Sidekit in der Start-App-Abfrage von Android. Du kannst auch auf Weiter tippen und das später in den Einstellungen erledigen.</string>
+    <string name="onboarding_home_body">Wähle Plainkit in der Start-App-Abfrage von Android. Du kannst auch auf Weiter tippen und das später in den Einstellungen erledigen.</string>
 
     <string name="onboarding_layout_title">Raster oder Liste?</string>
     <string name="onboarding_layout_body">Du kannst das jederzeit in den Einstellungen ändern.</string>
@@ -55,7 +55,7 @@
     <string name="onboarding_current_module">%1$s ist deine aktuelle Auswahl. Drücke einen Buchstaben, eine Ziffer oder eine Medientaste, um deins zu erkennen.</string>
 
     <string name="onboarding_access_back_key">Zurück-Taste</string>
-    <string name="onboarding_access_back_key_reason">Nötig für die Zurück-Taste oben links. Aktiviere das Sidekit-Tastenfeld unter Bedienungshilfen. Langes Drücken auf Zurück öffnet weiterhin das Telefon.</string>
+    <string name="onboarding_access_back_key_reason">Nötig für die Zurück-Taste oben links. Aktiviere das Plainkit-Tastenfeld unter Bedienungshilfen. Langes Drücken auf Zurück öffnet weiterhin das Telefon.</string>
     <string name="onboarding_access_sms_app">Standard-SMS-App</string>
     <string name="onboarding_access_sms_app_reason">Nötig, um SMS in Sidemessage zu empfangen und zu verwalten. Wähle das, bevor du den SMS-Zugriff erlaubst.</string>
     <string name="onboarding_access_sms">SMS</string>
@@ -91,7 +91,7 @@
     <string name="onboarding_access_dnd">Bitte nicht stören</string>
     <string name="onboarding_access_dnd_reason">Unterstützte Tonsteuerungen dürfen Unterbrechungen ändern.</string>
     <string name="onboarding_access_sideport">Sideport-Bedienungshilfe</string>
-    <string name="onboarding_access_sideport_reason">Optional: Sideport darf den Bildschirm von Apps lesen und steuern, die du in Sidekit projizierst. Nur aktivieren, wenn du Sideport nutzen willst.</string>
+    <string name="onboarding_access_sideport_reason">Optional: Sideport darf den Bildschirm von Apps lesen und steuern, die du in Plainkit projizierst. Nur aktivieren, wenn du Sideport nutzen willst.</string>
     <string name="onboarding_access_sideport_notifications">Sideport-Benachrichtigungen</string>
     <string name="onboarding_access_sideport_notifications_reason">Optional: Sideport darf Benachrichtigungen lesen und auf unterstützte Chats antworten.</string>
     <string name="onboarding_access_install">Sideport-Apps installieren</string>

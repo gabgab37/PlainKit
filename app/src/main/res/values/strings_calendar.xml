@@ -51,5 +51,5 @@
     <string name="calendar_all_day_exclusive">All day · End date is exclusive</string>
     <string name="calendar_timed">Timed event</string>
     <string name="calendar_no_writable">No writable calendar</string>
-    <string name="calendar_add_account">Add a calendar account in Android settings first. Sidekit saves events to your device calendars.</string>
+    <string name="calendar_add_account">Add a calendar account in Android settings first. Plainkit saves events to your device calendars.</string>
 </resources>

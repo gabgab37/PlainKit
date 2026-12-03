@@ -51,7 +51,7 @@
     <string name="messages_mms_process_failed">No se pudo procesar el MMS. Toca el mensaje pendiente para reintentar.</string>
     <string name="messages_mms_queue_failed">No se pudo poner en cola el aviso de MMS</string>
     <string name="messages_error_select_sim">Elige una SIM predeterminada para SMS en los ajustes de Android</string>
-    <string name="messages_error_make_default">Primero haz de Sidekit tu app de SMS predeterminada</string>
+    <string name="messages_error_make_default">Primero haz de Plainkit tu app de SMS predeterminada</string>
     <string name="messages_error_unavailable">El MMS saliente no está disponible</string>
     <string name="messages_error_cannot_encode">No se puede codificar el MMS</string>
     <string name="messages_error_could_not_encode">No se pudo codificar el MMS</string>

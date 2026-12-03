@@ -30,8 +30,8 @@ class SideportAddTest {
 
     @Test fun `candidates leave out every Sidekit build and apps already ported`() {
         val installed = listOf(
-            app("hrln.interactive.sidekit", "Sidekit"),
-            app("hrln.interactive.sidekit.dev", "Sidekit dev"),
+            app("io.github.gabgab37.plainkit", "Sidekit"),
+            app("io.github.gabgab37.plainkit.dev", "Sidekit dev"),
             app("com.example.chat", "Example Chat"),
             app("com.example.mail", "Example Mail")
         )
@@ -51,8 +51,8 @@ class SideportAddTest {
 
     @Test fun `the registry refuses to port a Sidekit build`() {
         val ported = PortedApps(prefs)
-        ported.add("hrln.interactive.sidekit", "Sidekit")
-        ported.add("hrln.interactive.sidekit.dev", "Sidekit dev")
+        ported.add("io.github.gabgab37.plainkit", "Sidekit")
+        ported.add("io.github.gabgab37.plainkit.dev", "Sidekit dev")
         ported.add("com.example.chat", "Example Chat")
         assertEquals(listOf("com.example.chat"), ported.apps.value.map { it.packageName })
     }
@@ -60,7 +60,7 @@ class SideportAddTest {
     @Test fun `a Sidekit entry saved by an earlier version is dropped on read`() {
         prefs.edit().putString(
             "apps",
-            """[{"package":"hrln.interactive.sidekit.dev","label":"Sidekit dev","mode":"Projected","added":1}]"""
+            """[{"package":"io.github.gabgab37.plainkit.dev","label":"Sidekit dev","mode":"Projected","added":1}]"""
         ).commit()
         assertEquals(emptyList<PortedApp>(), PortedApps(prefs).apps.value)
     }

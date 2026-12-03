@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- First-run setup (also Settings → Setup & keypad tour). -->
 <resources>
-    <string name="onboarding_title_hello">Hello, Sidekit</string>
+    <string name="onboarding_title_hello">Hello, Plainkit</string>
     <string name="onboarding_title_yours">Make it yours</string>
     <string name="onboarding_title_home">Your home screen</string>
     <string name="onboarding_title_apps">Choose your apps</string>
@@ -23,11 +23,11 @@
 
     <string name="onboarding_hello_title">A home that feels like you</string>
     <string name="onboarding_hello_body">Choose your colours, layout and controls. Your choices save as you go.</string>
-    <string name="onboarding_is_home">Sidekit is your home app ✓</string>
+    <string name="onboarding_is_home">Plainkit is your home app ✓</string>
     <string name="onboarding_set_home">Set as home app</string>
-    <string name="onboarding_set_home_reason">Press Home to return to Sidekit.</string>
+    <string name="onboarding_set_home_reason">Press Home to return to Plainkit.</string>
     <string name="onboarding_home_title">Always one press away</string>
-    <string name="onboarding_home_body">Choose Sidekit in Android’s home app prompt. You can also tap Next and do this later in Settings.</string>
+    <string name="onboarding_home_body">Choose Plainkit in Android’s home app prompt. You can also tap Next and do this later in Settings.</string>
 
     <string name="onboarding_layout_title">Grid or list?</string>
     <string name="onboarding_layout_body">Change this any time in Settings.</string>
@@ -60,7 +60,7 @@
 
     <!-- Access list: a short title, then why it is needed. -->
     <string name="onboarding_access_back_key">Keypad Back key</string>
-    <string name="onboarding_access_back_key_reason">Needed for the top-left Back key. Enable Sidekit keypad in Accessibility. Holding Back still opens the dialer.</string>
+    <string name="onboarding_access_back_key_reason">Needed for the top-left Back key. Enable Plainkit keypad in Accessibility. Holding Back still opens the dialer.</string>
     <string name="onboarding_access_sms_app">Default SMS app</string>
     <string name="onboarding_access_sms_app_reason">Needed to receive and manage texts in Sidemessage. Choose this before granting SMS access.</string>
     <string name="onboarding_access_sms">Text messages</string>
@@ -96,7 +96,7 @@
     <string name="onboarding_access_dnd">Do Not Disturb</string>
     <string name="onboarding_access_dnd_reason">Allow supported sound controls to change interruption settings.</string>
     <string name="onboarding_access_sideport">Sideport accessibility</string>
-    <string name="onboarding_access_sideport_reason">Optional: lets Sideport read and control the screen of apps you project into Sidekit. Enable only if you want Sideport.</string>
+    <string name="onboarding_access_sideport_reason">Optional: lets Sideport read and control the screen of apps you project into Plainkit. Enable only if you want Sideport.</string>
     <string name="onboarding_access_sideport_notifications">Sideport notifications</string>
     <string name="onboarding_access_sideport_notifications_reason">Optional: lets Sideport read notifications and reply to supported chats.</string>
     <string name="onboarding_access_install">Install Sideport apps</string>

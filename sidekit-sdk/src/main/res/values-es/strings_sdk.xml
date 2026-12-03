@@ -76,8 +76,8 @@
     <string name="sk_sdk_mapping_custom">Personalizada</string>
     <string name="sk_sdk_mapping_layout">Diseño</string>
     <string name="sk_sdk_mapping_tester">Probar teclas</string>
-    <string name="sk_sdk_mapping_automatic_note">Sidekit reconoce los módulos de teclado de Sidephone por sus teclas. Activa Personalizada para un teclado que no conoce o para mover teclas.</string>
-    <string name="sk_sdk_mapping_custom_note">La detección está en pausa. Elige una tecla para enseñar a Sidekit qué botón usar. Las teclas que no cambies funcionan como antes.</string>
+    <string name="sk_sdk_mapping_automatic_note">Plainkit reconoce los módulos de teclado de Sidephone por sus teclas. Activa Personalizada para un teclado que no conoce o para mover teclas.</string>
+    <string name="sk_sdk_mapping_custom_note">La detección está en pausa. Elige una tecla para enseñar a Plainkit qué botón usar. Las teclas que no cambies funcionan como antes.</string>
     <string name="sk_sdk_mapping_default">Predeterminada</string>
     <!-- Learning a key. -->
     <string name="sk_sdk_capture_title">Pulsa una tecla</string>

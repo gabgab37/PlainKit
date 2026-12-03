@@ -40,5 +40,5 @@
     <string name="calendar_all_day_exclusive">Ganztägig · Enddatum nicht enthalten</string>
     <string name="calendar_timed">Termin mit Uhrzeit</string>
     <string name="calendar_no_writable">Kein beschreibbarer Kalender</string>
-    <string name="calendar_add_account">Füge zuerst in den Android-Einstellungen ein Kalenderkonto hinzu. Sidekit speichert Termine in den Kalendern deines Geräts.</string>
+    <string name="calendar_add_account">Füge zuerst in den Android-Einstellungen ein Kalenderkonto hinzu. Plainkit speichert Termine in den Kalendern deines Geräts.</string>
 </resources>

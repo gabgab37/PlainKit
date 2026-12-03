@@ -23,7 +23,7 @@
     <!-- YYYY-MM-DD HH:mm is the format the field accepts; keep it as is. -->
     <string name="ticks_error_due_format">Use YYYY-MM-DD HH:mm for the due date.</string>
     <string name="ticks_error_due_past">Choose a future due time.</string>
-    <string name="ticks_error_read">Could not read reminders. Restart Sidekit to retry.</string>
+    <string name="ticks_error_read">Could not read reminders. Restart Plainkit to retry.</string>
     <string name="ticks_error_save">Could not save reminders. Make an edit to retry.</string>
     <!-- Notification channel name in Android settings. -->
     <string name="ticks_channel">Sidetick reminders</string>

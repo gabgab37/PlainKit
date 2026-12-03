@@ -23,15 +23,17 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import hrln.interactive.sidekit.R
 import hrln.interactive.sidekit.apps.everyday.CompactRowHeight
 import hrln.interactive.sidekit.apps.settings.*
+import hrln.interactive.sidekit.apps.settings.themeLabels
 import hrln.interactive.sidekit.apps.sideport.registry.PortedApps
 import hrln.interactive.sidekit.design.action.ActionTone
 import hrln.interactive.sidekit.design.action.SideAction
 import hrln.interactive.sidekit.design.components.*
+import hrln.interactive.sidekit.design.components.SidekitItem
 import hrln.interactive.sidekit.design.input.*
 import hrln.interactive.sidekit.design.theme.SidekitTheme
+import hrln.interactive.sidekit.design.theme.ThemeMode
 import hrln.interactive.sidekit.launcher.rememberNativeApps
 import hrln.interactive.sidekit.sdk.settings.KeypadGuide
-import hrln.interactive.sidekit.sdk.theme.caseColourChoices
 
 @Composable
 internal fun OnboardingScreen(onFinish: () -> Unit, replay: Boolean = false) {
@@ -45,7 +47,7 @@ internal fun OnboardingScreen(onFinish: () -> Unit, replay: Boolean = false) {
     val hidden = rememberHiddenApps(prefs)
     val ported by remember { PortedApps.get(context).apps }.collectAsStateWithLifecycle()
     val native = rememberNativeApps()
-    val selectedColour = rememberCaseColour(prefs)
+    var themeMode by remember { mutableStateOf(prefs.themeMode) }
     var listLayout by remember { mutableStateOf(prefs.listLayout) }
     var inputMode by remember { mutableStateOf(prefs.inputMode) }
     var tourIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -135,7 +137,14 @@ internal fun OnboardingScreen(onFinish: () -> Unit, replay: Boolean = false) {
                         item { Copy(stringResource(R.string.onboarding_home_title), stringResource(R.string.onboarding_home_body)) }
                     }
 
-                    1 -> caseColourChoices(selectedColour) { prefs.caseColour = it }
+                    1 -> ThemeMode.entries.forEach { mode ->
+                        item {
+                            SidekitItem(stringResource(themeLabels.getValue(mode)), secondary = if (mode == themeMode) "✓" else null, secondaryToEnd = true, onClick = {
+                                prefs.themeMode = mode
+                                themeMode = mode
+                            })
+                        }
+                    }
 
                     2 -> {
                         item { Copy(stringResource(R.string.onboarding_layout_title), stringResource(R.string.onboarding_layout_body)) }

@@ -76,8 +76,8 @@
     <string name="sk_sdk_mapping_custom">Personnalisée</string>
     <string name="sk_sdk_mapping_layout">Disposition</string>
     <string name="sk_sdk_mapping_tester">Test des touches</string>
-    <string name="sk_sdk_mapping_automatic_note">Sidekit reconnaît les modules de clavier Sidephone à leurs touches. Activez Personnalisée pour un clavier inconnu ou pour déplacer des touches.</string>
-    <string name="sk_sdk_mapping_custom_note">La détection est en pause. Choisissez une touche pour indiquer à Sidekit quel bouton utiliser. Les touches inchangées fonctionnent comme avant.</string>
+    <string name="sk_sdk_mapping_automatic_note">Plainkit reconnaît les modules de clavier Sidephone à leurs touches. Activez Personnalisée pour un clavier inconnu ou pour déplacer des touches.</string>
+    <string name="sk_sdk_mapping_custom_note">La détection est en pause. Choisissez une touche pour indiquer à Plainkit quel bouton utiliser. Les touches inchangées fonctionnent comme avant.</string>
     <string name="sk_sdk_mapping_default">Par défaut</string>
     <!-- Learning a key. -->
     <string name="sk_sdk_capture_title">Appuyez sur une touche</string>

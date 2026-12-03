@@ -109,7 +109,7 @@ internal fun SettingsHome(onHome: () -> Unit, onAbout: () -> Unit, onSetup: () -
                 })
             }
             // Opens a floating system dialog rather than a Sidekit page, so it stays a compact row.
-            item { SidekitItem(stringResource(R.string.settings_home_app), Modifier.height(CompactRowHeight).listFade(list, 3), secondary = if (home) "Sidekit" else stringResource(R.string.settings_choose), secondaryToEnd = true, onClick = { open(Settings.ACTION_HOME_SETTINGS) }) }
+            item { SidekitItem(stringResource(R.string.settings_home_app), Modifier.height(CompactRowHeight).listFade(list, 3), secondary = if (home) "Plainkit" else stringResource(R.string.settings_choose), secondaryToEnd = true, onClick = { open(Settings.ACTION_HOME_SETTINGS) }) }
             // Everything below opens another page: full-height rows with a link arrow.
             item { SidekitItem(stringResource(R.string.settings_arrange_apps), Modifier.listFade(list, 4), showLinkArrow = true, onClick = onArrange) }
             // Theme: System, Light, Dark (Material You) or the Qin's white and black shells.
@@ -223,7 +223,7 @@ private fun AboutScreen(back: () -> Unit) {
     }
 }
 
-private val themeLabels = mapOf(
+internal val themeLabels = mapOf(
     ThemeMode.System to R.string.settings_theme_system,
     ThemeMode.Light to R.string.settings_theme_light,
     ThemeMode.Dark to R.string.settings_theme_dark,

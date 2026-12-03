@@ -51,7 +51,7 @@
     <string name="messages_mms_process_failed">Impossible de traiter le MMS. Touchez le message en attente pour réessayer.</string>
     <string name="messages_mms_queue_failed">Impossible de mettre en file l\'avis de MMS</string>
     <string name="messages_error_select_sim">Choisissez une SIM par défaut pour les SMS dans les paramètres Android</string>
-    <string name="messages_error_make_default">Définissez d\'abord Sidekit comme appli SMS par défaut</string>
+    <string name="messages_error_make_default">Définissez d\'abord Plainkit comme appli SMS par défaut</string>
     <string name="messages_error_unavailable">Le MMS sortant n\'est pas disponible</string>
     <string name="messages_error_cannot_encode">Impossible d\'encoder le MMS</string>
     <string name="messages_error_could_not_encode">Impossible d\'encoder le MMS</string>

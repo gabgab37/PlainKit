@@ -18,10 +18,10 @@ import org.robolectric.annotation.Config
 class AppsViewModelTest {
     @Test fun `Sidekit cannot launch itself, but can launch its dev build`() {
         val app = { pkg: String -> LaunchableApp(ComponentName(pkg, "Main"), Process.myUserHandle(), pkg) }
-        val apps = listOf(app("hrln.interactive.sidekit"), app("hrln.interactive.sidekit.dev"), app("com.example.chat"))
+        val apps = listOf(app("io.github.gabgab37.plainkit"), app("io.github.gabgab37.plainkit.dev"), app("com.example.chat"))
         assertEquals(
-            listOf("hrln.interactive.sidekit.dev", "com.example.chat"),
-            launchableApps(apps, selfPackage = "hrln.interactive.sidekit").map { it.component.packageName }
+            listOf("io.github.gabgab37.plainkit.dev", "com.example.chat"),
+            launchableApps(apps, selfPackage = "io.github.gabgab37.plainkit").map { it.component.packageName }
         )
     }
 

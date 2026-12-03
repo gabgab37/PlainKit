@@ -2,14 +2,14 @@
 <!-- Sideport: Android apps redrawn as Sidekit apps. Sideport and Sidekit are product names. -->
 <resources>
     <string name="sideport_service_label">Proyección de Sideport</string>
-    <string name="sideport_service_summary">Muestra las apps que añades a Sideport con el diseño de Sidekit</string>
-    <string name="sideport_service_description">Sideport abre las apps de Android que le añades como apps de Sidekit. Mientras una de esas apps está abierta, Sideport lee lo que hay en su pantalla y lo vuelve a dibujar con las listas y la barra de acciones de Sidekit, y pulsa los botones de la app y escribe en sus campos por ti. No lee nada cuando no hay ninguna app de Sideport abierta, y nada sale del teléfono.</string>
+    <string name="sideport_service_summary">Muestra las apps que añades a Sideport con el diseño de Plainkit</string>
+    <string name="sideport_service_description">Sideport abre las apps de Android que le añades como apps de Plainkit. Mientras una de esas apps está abierta, Sideport lee lo que hay en su pantalla y lo vuelve a dibujar con las listas y la barra de acciones de Plainkit, y pulsa los botones de la app y escribe en sus campos por ti. No lee nada cuando no hay ninguna app de Sideport abierta, y nada sale del teléfono.</string>
     <string name="sideport_bridge_label">Chats y contenido de Sideport</string>
     <string name="sideport_needs_service">Activa \"Proyección de Sideport\" en Accesibilidad y vuelve a abrir %1$s.</string>
     <string name="sideport_not_installed">%1$s ya no está instalada. Mantenla pulsada en Sideport y elige Quitar de Sideport.</string>
     <string name="sideport_home">Inicio</string>
     <string name="sideport_add_app">Añadir app</string>
-    <string name="sideport_intro">Añade una app de Android y se abrirá aquí como una app de Sidekit: sus pantallas redibujadas con las listas y la barra de acciones de Sidekit, y sus chats y música en Sidekit.</string>
+    <string name="sideport_intro">Añade una app de Android y se abrirá aquí como una app de Plainkit: sus pantallas redibujadas con las listas y la barra de acciones de Plainkit, y sus chats y música en Plainkit.</string>
     <string name="sideport_app_hub_label">%1$s: mensajes, contenido y opciones</string>
     <string name="sideport_original">Original</string>
     <string name="sideport_projection">Proyección</string>
@@ -20,7 +20,7 @@
     <string name="sideport_install_confirm">Confirma la instalación de %1$s.</string>
     <string name="sideport_installed">%1$s instalada y añadida.</string>
     <string name="sideport_install_failed_with">Error de instalación: %1$s</string>
-    <string name="sideport_allow_installs">Permite que Sidekit instale apps y vuelve a elegir Instalar APK.</string>
+    <string name="sideport_allow_installs">Permite que Plainkit instale apps y vuelve a elegir Instalar APK.</string>
     <string name="sideport_install_apk">Instalar APK</string>
     <string name="sideport_remove">Quitar</string>
     <string name="sideport_uninstall">Desinstalar</string>
@@ -35,11 +35,11 @@
     <string name="sideport_uninstall_app">Desinstalar app</string>
     <string name="sideport_app_info">Info. de la app</string>
     <string name="sideport_open_as">Abrir como</string>
-    <string name="sideport_bridge_prompt">Activa el acceso a notificaciones de Sidekit para leer y responder aquí los chats de %1$s y controlar su música.</string>
+    <string name="sideport_bridge_prompt">Activa el acceso a notificaciones de Plainkit para leer y responder aquí los chats de %1$s y controlar su música.</string>
     <string name="sideport_no_chats">Aún no hay chats ni contenido</string>
     <string name="sideport_version">Versión %1$s</string>
     <string name="sideport_not_installed_short">No instalada</string>
-    <string name="sideport_chat_gone">Ya no puedes responder a este chat desde Sidekit. Abre la app para responder.</string>
+    <string name="sideport_chat_gone">Ya no puedes responder a este chat desde Plainkit. Abre la app para responder.</string>
     <string name="sideport_send">Enviar</string>
     <string name="sideport_open_chat">Abrir chat</string>
     <string name="sideport_chat">Chat</string>
@@ -80,7 +80,7 @@
     <string name="sideport_show_original">Mostrar original</string>
     <string name="sideport_messages_media">Mensajes y contenido</string>
     <string name="sideport_inspect_screen">Inspeccionar pantalla</string>
-    <string name="sideport_back_to_sidekit">Volver a Sidekit</string>
+    <string name="sideport_back_to_sidekit">Volver a Plainkit</string>
     <string name="sideport_app_menu">Menú de %1$s</string>
     <string name="sideport_close">Cerrar</string>
     <string name="sideport_inspect">Inspeccionar</string>
@@ -98,6 +98,6 @@
         <item quantity="many">%d botones sin etiqueta</item>
         <item quantity="other">%d botones sin etiqueta</item>
     </plurals>
-    <string name="sideport_show_in_sidekit">Mostrar %1$s en Sidekit</string>
-    <string name="sideport_sidekit_button">Botón de Sidekit</string>
+    <string name="sideport_show_in_sidekit">Mostrar %1$s en Plainkit</string>
+    <string name="sideport_sidekit_button">Botón de Plainkit</string>
 </resources>

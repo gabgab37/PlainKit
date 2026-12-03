@@ -49,9 +49,9 @@
     <string name="settings_about_android_version">%1$s (API %2$d)</string>
     <string name="settings_about_build">Compilación</string>
     <string name="settings_about_third_party">Apps de terceros</string>
-    <string name="settings_about_third_party_body">Las apps creadas con el SDK de Sidekit pueden leer el color de tu funda y la configuración del teclado. No pueden leer mensajes, credenciales, apps ocultas ni el orden de inicio.</string>
+    <string name="settings_about_third_party_body">Las apps creadas con el SDK de Plainkit pueden leer el color de tu funda y la configuración del teclado. No pueden leer mensajes, credenciales, apps ocultas ni el orden de inicio.</string>
     <string name="settings_about_dev_build">Versión de desarrollo</string>
-    <string name="settings_about_dev_build_body">Se instala junto a Sidekit como %1$s</string>
+    <string name="settings_about_dev_build_body">Se instala junto a Plainkit como %1$s</string>
     <string name="settings_about_storage">Almacenamiento</string>
     <string name="settings_about_storage_value">%1$s libres / %2$s</string>
     <string name="settings_about_unavailable">No disponible</string>
@@ -93,7 +93,7 @@
     <string name="settings_arrange_move">: Mover app</string>
 
     <!-- Keypad accessibility service (English in values/strings.xml). -->
-    <string name="keypad_service_label">Teclado de SideKit</string>
+    <string name="keypad_service_label">Teclado de Plainkit</string>
     <string name="keypad_service_summary">Convierte la tecla superior izquierda en Atrás (mantenla para el teléfono)</string>
-    <string name="keypad_service_description">Convierte la tecla superior izquierda del teclado del Sidephone en una tecla Atrás en todas las apps. Al mantenerla pulsada se abre la app de teléfono. SideKit solo vigila esa tecla; no lee la pantalla ni nada de lo que escribes.</string>
+    <string name="keypad_service_description">Convierte la tecla superior izquierda del teclado del Sidephone en una tecla Atrás en todas las apps. Al mantenerla pulsada se abre la app de teléfono. Plainkit solo vigila esa tecla; no lee la pantalla ni nada de lo que escribes.</string>
 </resources>

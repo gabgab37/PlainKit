@@ -1,4 +1,9 @@
-# Sidekit
+# Plainkit
+
+Plainkit is a fork of [Sidekit](https://github.com/HarlenPostill/Sidekit) by Harlen Postill, made for
+the Qin F21 Pro on Dumber OS: it recognises the Qin keypad, opens Dumber OS's own apps in its design,
+follows Android 14's Material You theme (plus Qin white and Qin black) and lets you choose the
+interface size. The rest of this file describes Sidekit, which Plainkit builds on.
 
 Sidekit is a home-screen launcher and suite of apps for the Sidephone, the
 keypad Android phone. One APK puts a launcher and two dozen keypad-first apps on the phone: messages,

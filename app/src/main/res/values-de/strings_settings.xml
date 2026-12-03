@@ -49,9 +49,9 @@
     <string name="settings_about_android_version">%1$s (API %2$d)</string>
     <string name="settings_about_build">Build</string>
     <string name="settings_about_third_party">Drittanbieter-Apps</string>
-    <string name="settings_about_third_party_body">Apps, die mit dem Sidekit SDK gebaut sind, können deine Hüllenfarbe und Tastenbelegung lesen. Nachrichten, Zugangsdaten, ausgeblendete Apps und die Startreihenfolge können sie nicht lesen.</string>
+    <string name="settings_about_third_party_body">Apps, die mit dem Plainkit SDK gebaut sind, können deine Hüllenfarbe und Tastenbelegung lesen. Nachrichten, Zugangsdaten, ausgeblendete Apps und die Startreihenfolge können sie nicht lesen.</string>
     <string name="settings_about_dev_build">Entwickler-Build</string>
-    <string name="settings_about_dev_build_body">Wird neben Sidekit als %1$s installiert</string>
+    <string name="settings_about_dev_build_body">Wird neben Plainkit als %1$s installiert</string>
     <string name="settings_about_storage">Speicher</string>
     <string name="settings_about_storage_value">%1$s frei / %2$s</string>
     <string name="settings_about_unavailable">Nicht verfügbar</string>
@@ -93,7 +93,7 @@
     <string name="settings_arrange_move">: App verschieben</string>
 
     <!-- Keypad accessibility service (English in values/strings.xml). -->
-    <string name="keypad_service_label">SideKit-Tastenfeld</string>
+    <string name="keypad_service_label">Plainkit-Tastenfeld</string>
     <string name="keypad_service_summary">Macht die Taste oben links zur Zurück-Taste (gedrückt halten für Telefon)</string>
-    <string name="keypad_service_description">Macht die Taste oben links auf dem Sidephone-Tastenfeld in jeder App zur Zurück-Taste. Gedrückt halten öffnet die Telefon-App. SideKit beobachtet nur diese eine Taste; es liest weder den Bildschirm noch das, was du tippst.</string>
+    <string name="keypad_service_description">Macht die Taste oben links auf dem Sidephone-Tastenfeld in jeder App zur Zurück-Taste. Gedrückt halten öffnet die Telefon-App. Plainkit beobachtet nur diese eine Taste; es liest weder den Bildschirm noch das, was du tippst.</string>
 </resources>

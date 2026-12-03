@@ -53,9 +53,9 @@
     <string name="settings_about_android_version">%1$s (API %2$d)</string>
     <string name="settings_about_build">Build</string>
     <string name="settings_about_third_party">Third-party apps</string>
-    <string name="settings_about_third_party_body">Apps built with the Sidekit SDK can read your case colour and keypad setup. They cannot read messages, credentials, hidden apps or home order.</string>
+    <string name="settings_about_third_party_body">Apps built with the Plainkit SDK can read your case colour and keypad setup. They cannot read messages, credentials, hidden apps or home order.</string>
     <string name="settings_about_dev_build">Dev build</string>
-    <string name="settings_about_dev_build_body">Installs alongside Sidekit as %1$s</string>
+    <string name="settings_about_dev_build_body">Installs alongside Plainkit as %1$s</string>
     <string name="settings_about_storage">Storage</string>
     <!-- Free space, then total space. -->
     <string name="settings_about_storage_value">%1$s free / %2$s</string>

@@ -40,5 +40,5 @@
     <string name="calendar_all_day_exclusive">Toute la journée · Date de fin exclue</string>
     <string name="calendar_timed">Événement horaire</string>
     <string name="calendar_no_writable">Aucun calendrier modifiable</string>
-    <string name="calendar_add_account">Ajoutez d\'abord un compte de calendrier dans les paramètres Android. Sidekit enregistre les événements dans les calendriers de l\'appareil.</string>
+    <string name="calendar_add_account">Ajoutez d\'abord un compte de calendrier dans les paramètres Android. Plainkit enregistre les événements dans les calendriers de l\'appareil.</string>
 </resources>

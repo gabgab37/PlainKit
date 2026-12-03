@@ -2,14 +2,14 @@
 <!-- Sideport: Android apps redrawn as Sidekit apps. Sideport and Sidekit are product names. -->
 <resources>
     <string name="sideport_service_label">Sideport-Projektion</string>
-    <string name="sideport_service_summary">Zeigt Apps, die du zu Sideport hinzufügst, im Design von Sidekit</string>
-    <string name="sideport_service_description">Sideport öffnet die Android-Apps, die du hinzufügst, als Sidekit-Apps. Solange eine dieser Apps geöffnet ist, liest Sideport, was auf ihrem Bildschirm steht, zeichnet es mit den Listen und der Aktionsleiste von Sidekit neu, drückt für dich die Tasten der App und tippt in ihre Felder. Ist keine Sideport-App geöffnet, liest es nichts, und nichts verlässt das Handy.</string>
+    <string name="sideport_service_summary">Zeigt Apps, die du zu Sideport hinzufügst, im Design von Plainkit</string>
+    <string name="sideport_service_description">Sideport öffnet die Android-Apps, die du hinzufügst, als Plainkit-Apps. Solange eine dieser Apps geöffnet ist, liest Sideport, was auf ihrem Bildschirm steht, zeichnet es mit den Listen und der Aktionsleiste von Plainkit neu, drückt für dich die Tasten der App und tippt in ihre Felder. Ist keine Sideport-App geöffnet, liest es nichts, und nichts verlässt das Handy.</string>
     <string name="sideport_bridge_label">Sideport-Chats und -Medien</string>
     <string name="sideport_needs_service">Aktiviere „Sideport-Projektion“ unter Bedienungshilfen und öffne %1$s dann erneut.</string>
     <string name="sideport_not_installed">%1$s ist nicht mehr installiert. Halte die App in Sideport gedrückt und wähle „Aus Sideport entfernen“.</string>
     <string name="sideport_home">Start</string>
     <string name="sideport_add_app">App hinzufügen</string>
-    <string name="sideport_intro">Füge eine Android-App hinzu und sie öffnet sich hier als Sidekit-App: ihre Bildschirme mit den Listen und der Aktionsleiste von Sidekit neu gezeichnet, ihre Chats und Musik direkt in Sidekit.</string>
+    <string name="sideport_intro">Füge eine Android-App hinzu und sie öffnet sich hier als Plainkit-App: ihre Bildschirme mit den Listen und der Aktionsleiste von Plainkit neu gezeichnet, ihre Chats und Musik direkt in Plainkit.</string>
     <string name="sideport_app_hub_label">%1$s: Nachrichten, Medien und Optionen</string>
     <string name="sideport_original">Original</string>
     <string name="sideport_projection">Projektion</string>
@@ -20,7 +20,7 @@
     <string name="sideport_install_confirm">Bestätige die Installation von %1$s.</string>
     <string name="sideport_installed">%1$s installiert und hinzugefügt.</string>
     <string name="sideport_install_failed_with">Installation fehlgeschlagen: %1$s</string>
-    <string name="sideport_allow_installs">Erlaube Sidekit, Apps zu installieren, und wähle dann erneut „APK installieren“.</string>
+    <string name="sideport_allow_installs">Erlaube Plainkit, Apps zu installieren, und wähle dann erneut „APK installieren“.</string>
     <string name="sideport_install_apk">APK installieren</string>
     <string name="sideport_remove">Entfernen</string>
     <string name="sideport_uninstall">Deinstallieren</string>
@@ -35,11 +35,11 @@
     <string name="sideport_uninstall_app">App deinstallieren</string>
     <string name="sideport_app_info">App-Info</string>
     <string name="sideport_open_as">Öffnen als</string>
-    <string name="sideport_bridge_prompt">Aktiviere den Benachrichtigungszugriff für Sidekit, um Chats von %1$s hier zu lesen und zu beantworten und die Musik zu steuern.</string>
+    <string name="sideport_bridge_prompt">Aktiviere den Benachrichtigungszugriff für Plainkit, um Chats von %1$s hier zu lesen und zu beantworten und die Musik zu steuern.</string>
     <string name="sideport_no_chats">Noch keine Chats oder Medien</string>
     <string name="sideport_version">Version %1$s</string>
     <string name="sideport_not_installed_short">Nicht installiert</string>
-    <string name="sideport_chat_gone">Dieser Chat kann nicht mehr in Sidekit beantwortet werden. Öffne die App, um zu antworten.</string>
+    <string name="sideport_chat_gone">Dieser Chat kann nicht mehr in Plainkit beantwortet werden. Öffne die App, um zu antworten.</string>
     <string name="sideport_send">Senden</string>
     <string name="sideport_open_chat">Chat öffnen</string>
     <string name="sideport_chat">Chat</string>
@@ -80,7 +80,7 @@
     <string name="sideport_show_original">Original zeigen</string>
     <string name="sideport_messages_media">Nachrichten und Medien</string>
     <string name="sideport_inspect_screen">Bildschirm untersuchen</string>
-    <string name="sideport_back_to_sidekit">Zurück zu Sidekit</string>
+    <string name="sideport_back_to_sidekit">Zurück zu Plainkit</string>
     <string name="sideport_app_menu">Menü von %1$s</string>
     <string name="sideport_close">Schließen</string>
     <string name="sideport_inspect">Untersuchen</string>
@@ -96,6 +96,6 @@
         <item quantity="one">%d Taste ohne Beschriftung</item>
         <item quantity="other">%d Tasten ohne Beschriftung</item>
     </plurals>
-    <string name="sideport_show_in_sidekit">%1$s in Sidekit zeigen</string>
-    <string name="sideport_sidekit_button">Sidekit-Taste</string>
+    <string name="sideport_show_in_sidekit">%1$s in Plainkit zeigen</string>
+    <string name="sideport_sidekit_button">Plainkit-Taste</string>
 </resources>

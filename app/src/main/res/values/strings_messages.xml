@@ -54,7 +54,7 @@
     <string name="messages_mms_process_failed">MMS could not be processed. Tap the pending message to retry.</string>
     <string name="messages_mms_queue_failed">MMS notification could not be queued</string>
     <string name="messages_error_select_sim">Select a default SMS SIM in Android settings</string>
-    <string name="messages_error_make_default">Make Sidekit the default SMS app first</string>
+    <string name="messages_error_make_default">Make Plainkit the default SMS app first</string>
     <string name="messages_error_unavailable">Outgoing MMS is unavailable</string>
     <string name="messages_error_cannot_encode">Cannot encode MMS</string>
     <string name="messages_error_could_not_encode">Could not encode MMS</string>

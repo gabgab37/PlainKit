@@ -81,8 +81,8 @@
     <string name="sk_sdk_mapping_custom">Custom</string>
     <string name="sk_sdk_mapping_layout">Layout</string>
     <string name="sk_sdk_mapping_tester">Key tester</string>
-    <string name="sk_sdk_mapping_automatic_note">Sidekit recognises Sidephone keypad modules from their keys. Turn on Custom for a keypad it doesn’t know, or to move keys around.</string>
-    <string name="sk_sdk_mapping_custom_note">Detection is paused. Choose a key to teach Sidekit which button to use for it. Keys you don’t change keep working as before.</string>
+    <string name="sk_sdk_mapping_automatic_note">Plainkit recognises Sidephone keypad modules from their keys. Turn on Custom for a keypad it doesn’t know, or to move keys around.</string>
+    <string name="sk_sdk_mapping_custom_note">Detection is paused. Choose a key to teach Plainkit which button to use for it. Keys you don’t change keep working as before.</string>
     <string name="sk_sdk_mapping_default">Default</string>
     <!-- Learning a key. -->
     <string name="sk_sdk_capture_title">Press a key</string>

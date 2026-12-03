@@ -281,7 +281,7 @@ fun KeyTesterContent(module: KeypadModule?, presses: List<TestedKey>, back: () -
         SidekitList(padding, state = list) {
             item {
                 SidekitText(
-                    stringResource(R.string.sk_sdk_tester_intro, module?.displayLabel() ?: "Sidekit"),
+                    stringResource(R.string.sk_sdk_tester_intro, module?.displayLabel() ?: "Plainkit"),
                     style = SidekitTheme.typography.label,
                     color = SidekitTheme.colors.surfaceA6,
                     maxLines = Int.MAX_VALUE

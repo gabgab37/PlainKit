@@ -113,7 +113,7 @@ fun ProjectedScreen(state: ProjectionState, actions: ProjectionActions) {
 private fun OpeningScreen(state: ProjectionState, actions: ProjectionActions) {
     SidekitScaffold(
         state.app.label,
-        actions = listOf(SideAction.back("back", "Sidekit", actions::exitToSidekit)),
+        actions = listOf(SideAction.back("back", "Plainkit", actions::exitToSidekit)),
         options = listOf(SideAction("original", stringResource(R.string.sideport_original_view), onClick = actions::showOriginal))
     ) { padding ->
         SidekitList(padding) {
@@ -132,7 +132,7 @@ private fun ScreenBody(state: ProjectionState, model: ScreenModel, actions: Proj
         listOf(
             SideAction("menu", menuLabel, onClick = openMenu),
             SideAction("original", originalLabel, tone = ActionTone.Muted, onClick = actions::showOriginal),
-            SideAction("sidekit", "Sidekit", tone = ActionTone.Muted, onClick = actions::exitToSidekit)
+            SideAction("sidekit", "Plainkit", tone = ActionTone.Muted, onClick = actions::exitToSidekit)
         )
     }
     val list = rememberLazyListState()
@@ -431,6 +431,6 @@ fun OriginalPill(label: String, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         SidekitIconImage(SidekitIcon.DeployedCode, size = 22.dp)
-        SidekitText("Sidekit", style = SidekitTheme.typography.small)
+        SidekitText("Plainkit", style = SidekitTheme.typography.small)
     }
 }

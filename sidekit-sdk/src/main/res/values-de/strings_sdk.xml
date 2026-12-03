@@ -76,8 +76,8 @@
     <string name="sk_sdk_mapping_custom">Eigene</string>
     <string name="sk_sdk_mapping_layout">Layout</string>
     <string name="sk_sdk_mapping_tester">Tastentest</string>
-    <string name="sk_sdk_mapping_automatic_note">Sidekit erkennt Sidephone-Tastaturmodule an ihren Tasten. Wähle Eigene für eine unbekannte Tastatur oder um Tasten zu verschieben.</string>
-    <string name="sk_sdk_mapping_custom_note">Die Erkennung ist pausiert. Wähle eine Taste, um Sidekit zu zeigen, welcher Knopf dafür gilt. Unveränderte Tasten funktionieren wie bisher.</string>
+    <string name="sk_sdk_mapping_automatic_note">Plainkit erkennt Sidephone-Tastaturmodule an ihren Tasten. Wähle Eigene für eine unbekannte Tastatur oder um Tasten zu verschieben.</string>
+    <string name="sk_sdk_mapping_custom_note">Die Erkennung ist pausiert. Wähle eine Taste, um Plainkit zu zeigen, welcher Knopf dafür gilt. Unveränderte Tasten funktionieren wie bisher.</string>
     <string name="sk_sdk_mapping_default">Standard</string>
     <!-- Learning a key. -->
     <string name="sk_sdk_capture_title">Taste drücken</string>

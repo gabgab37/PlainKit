@@ -51,7 +51,7 @@
     <string name="messages_mms_process_failed">MMS konnte nicht verarbeitet werden. Tippe zum Wiederholen auf die ausstehende Nachricht.</string>
     <string name="messages_mms_queue_failed">MMS-Benachrichtigung konnte nicht eingereiht werden</string>
     <string name="messages_error_select_sim">Wähle in den Android-Einstellungen eine Standard-SIM für SMS</string>
-    <string name="messages_error_make_default">Mache Sidekit zuerst zur Standard-SMS-App</string>
+    <string name="messages_error_make_default">Mache Plainkit zuerst zur Standard-SMS-App</string>
     <string name="messages_error_unavailable">Ausgehende MMS ist nicht verfügbar</string>
     <string name="messages_error_cannot_encode">MMS kann nicht codiert werden</string>
     <string name="messages_error_could_not_encode">MMS konnte nicht codiert werden</string>

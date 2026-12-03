@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- First-run setup (also Settings → Setup & keypad tour). -->
 <resources>
-    <string name="onboarding_title_hello">Hola, Sidekit</string>
+    <string name="onboarding_title_hello">Hola, Plainkit</string>
     <string name="onboarding_title_yours">Hazlo tuyo</string>
     <string name="onboarding_title_home">Tu pantalla de inicio</string>
     <string name="onboarding_title_apps">Elige tus apps</string>
@@ -22,11 +22,11 @@
 
     <string name="onboarding_hello_title">Un inicio a tu medida</string>
     <string name="onboarding_hello_body">Elige colores, diseño y controles. Tus elecciones se guardan al instante.</string>
-    <string name="onboarding_is_home">Sidekit es tu app de inicio ✓</string>
+    <string name="onboarding_is_home">Plainkit es tu app de inicio ✓</string>
     <string name="onboarding_set_home">Usar como app de inicio</string>
-    <string name="onboarding_set_home_reason">Pulsa Inicio para volver a Sidekit.</string>
+    <string name="onboarding_set_home_reason">Pulsa Inicio para volver a Plainkit.</string>
     <string name="onboarding_home_title">Siempre a una pulsación</string>
-    <string name="onboarding_home_body">Elige Sidekit cuando Android te pida la app de inicio. También puedes tocar Siguiente y hacerlo después en Ajustes.</string>
+    <string name="onboarding_home_body">Elige Plainkit cuando Android te pida la app de inicio. También puedes tocar Siguiente y hacerlo después en Ajustes.</string>
 
     <string name="onboarding_layout_title">¿Cuadrícula o lista?</string>
     <string name="onboarding_layout_body">Puedes cambiarlo cuando quieras en Ajustes.</string>
@@ -55,7 +55,7 @@
     <string name="onboarding_current_module">%1$s es tu selección actual. Pulsa una letra, un número o una tecla multimedia para detectar el tuyo.</string>
 
     <string name="onboarding_access_back_key">Tecla Atrás</string>
-    <string name="onboarding_access_back_key_reason">Necesario para la tecla Atrás de arriba a la izquierda. Activa el teclado de Sidekit en Accesibilidad. Mantener Atrás sigue abriendo el teléfono.</string>
+    <string name="onboarding_access_back_key_reason">Necesario para la tecla Atrás de arriba a la izquierda. Activa el teclado de Plainkit en Accesibilidad. Mantener Atrás sigue abriendo el teléfono.</string>
     <string name="onboarding_access_sms_app">App de SMS predeterminada</string>
     <string name="onboarding_access_sms_app_reason">Necesario para recibir y gestionar SMS en Sidemessage. Elígelo antes de dar acceso a los SMS.</string>
     <string name="onboarding_access_sms">Mensajes de texto</string>
@@ -91,7 +91,7 @@
     <string name="onboarding_access_dnd">No molestar</string>
     <string name="onboarding_access_dnd_reason">Permite que los controles de sonido cambien las interrupciones.</string>
     <string name="onboarding_access_sideport">Accesibilidad de Sideport</string>
-    <string name="onboarding_access_sideport_reason">Opcional: permite a Sideport leer y controlar la pantalla de las apps que proyectas en Sidekit. Actívalo solo si quieres usar Sideport.</string>
+    <string name="onboarding_access_sideport_reason">Opcional: permite a Sideport leer y controlar la pantalla de las apps que proyectas en Plainkit. Actívalo solo si quieres usar Sideport.</string>
     <string name="onboarding_access_sideport_notifications">Notificaciones de Sideport</string>
     <string name="onboarding_access_sideport_notifications_reason">Opcional: permite a Sideport leer notificaciones y responder a chats compatibles.</string>
     <string name="onboarding_access_install">Instalar apps de Sideport</string>

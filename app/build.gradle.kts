@@ -19,7 +19,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "hrln.interactive.sidekit"
+        applicationId = "io.github.gabgab37.plainkit"
         minSdk = 31
         targetSdk = 36
         versionCode = providers.gradleProperty("sidekitVersionCode")

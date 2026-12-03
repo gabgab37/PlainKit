@@ -5,5 +5,5 @@
     <string name="language_back">Ajustes</string>
     <string name="language_system">Idioma del teléfono</string>
     <string name="language_current">Actual</string>
-    <string name="language_intro">Sidekit puede usar un idioma distinto al del resto del teléfono.</string>
+    <string name="language_intro">Plainkit puede usar un idioma distinto al del resto del teléfono.</string>
 </resources>
