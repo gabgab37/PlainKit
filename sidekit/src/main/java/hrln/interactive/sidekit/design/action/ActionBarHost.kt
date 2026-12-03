@@ -563,6 +563,7 @@ private fun ActionLabel(
     oneLine: TextStyle,
     twoLine: TextStyle,
     color: Color,
+    maxLines: Int,
     modifier: Modifier = Modifier
 ) {
     val measurer = rememberTextMeasurer()
@@ -577,12 +578,12 @@ private fun ActionLabel(
         }
     ) { _, constraints ->
         val bounds = Constraints(maxWidth = constraints.maxWidth, maxHeight = constraints.maxHeight)
-        val single = measurer.measure(text, singleStyle, overflow = TextOverflow.Ellipsis, maxLines = 2, constraints = bounds)
+        val single = measurer.measure(text, singleStyle, overflow = TextOverflow.Ellipsis, maxLines = maxLines, constraints = bounds)
         // lineCount == 1 means it fits on one row at the normal size, so it is never shrunk.
         val result = if (single.lineCount <= 1) {
             single
         } else {
-            measurer.measure(text, wrappedStyle, overflow = TextOverflow.Ellipsis, maxLines = 2, constraints = bounds)
+            measurer.measure(text, wrappedStyle, overflow = TextOverflow.Ellipsis, maxLines = maxLines, constraints = bounds)
         }
         drawn = result
         layout(result.size.width, result.size.height) {}
@@ -612,9 +613,10 @@ private fun ActionContent(action: SideAction, modifier: Modifier) {
             val typography = SidekitTheme.typography
             ActionLabel(
                 text = label,
-                oneLine = if (action.dense) typography.label else typography.body,
-                twoLine = if (action.dense) typography.caption else typography.label,
+                oneLine = if (spacing.miniActionBar) typography.caption else if (action.dense) typography.label else typography.body,
+                twoLine = if (spacing.miniActionBar) typography.caption else if (action.dense) typography.caption else typography.label,
                 color = foreground,
+                maxLines = if (spacing.miniActionBar) 1 else 2,
                 // Weighted so the icons are measured first and keep their space: otherwise a
                 // full-width two-line label squeezes a trailing arrow down to nothing.
                 modifier = Modifier

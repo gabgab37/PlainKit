@@ -31,20 +31,24 @@ data class SidekitSpacing(
     /** Height of the compact list rows used by settings and file lists. */
     val compactRowHeight: Dp = 74.dp,
     val actionBarHeight: Dp = 112.dp,
+    /** One small line per action button instead of up to two body-size lines. */
+    val miniActionBar: Boolean = false,
     val iconSize: Dp = 40.dp,
     val tileIconSize: Dp = 44.dp
 ) {
     companion object {
         /**
          * The measured Figma sizes, except the top and bottom chrome: the header title sits 14
-         * above its line box (a 75 tall header, 28 less than the mock) and the action bar is 12
-         * shorter. Slightly tighter insets buy body space on the 480 x 640 display without
-         * touching the type scale. Chosen from Settings → Compact layout.
+         * above its line box (a 75 tall header, 28 less than the mock) and the action bar shrinks
+         * to a mini strip. On a phone with a full physical keypad (Qin F21 Pro) the buttons are
+         * reached with Options/Action anyway, so the body gets the space. Chosen from
+         * Settings → Compact layout.
          */
         val Compact: SidekitSpacing = SidekitSpacing(
             headerPaddingTop = 14.dp,
             headerHeight = 75.dp,
-            actionBarHeight = 100.dp
+            actionBarHeight = 56.dp,
+            miniActionBar = true
         )
     }
 }
