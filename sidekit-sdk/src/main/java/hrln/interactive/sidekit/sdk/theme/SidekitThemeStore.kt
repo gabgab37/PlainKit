@@ -24,8 +24,8 @@ data class SidekitThemeConfig(
     val mode: ThemeMode = ThemeMode.System
 )
 
-/** The interface sizes Settings cycles through: small for more content, large for readability. */
-val UI_SCALES = listOf(0.8f, 0.9f, 1f, 1.15f, 1.3f)
+/** The interface sizes Settings cycles through. 100% is the original Sidekit size and the largest: nothing overflows. */
+val UI_SCALES = listOf(0.7f, 0.8f, 0.9f, 1f)
 
 /**
  * Reads and (when it owns the configuration) writes the Sidekit theme.
