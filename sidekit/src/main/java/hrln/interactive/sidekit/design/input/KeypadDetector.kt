@@ -40,8 +40,12 @@ internal object KeypadDetector {
     fun moduleFor(event: KeyEvent): KeypadModule? {
         // Headset buttons send Play/Pause too: only trust the keypad (or injected / remapped keys,
         // which come from the virtual device).
-        if (!isKeypadDevice(event.device?.name, event.deviceId)) return null
         val code = event.keyCode
+        if (!isKeypadDevice(event.device?.name, event.deviceId)) {
+            // Phones with a built-in keypad (Qin F21 Pro: `mtk-kpd`) are trusted for T9 only:
+            // a headset or external keyboard never sends digits from a built-in device.
+            return if (event.device?.isExternal == false && isT9Key(code)) KeypadModule.T9 else null
+        }
         return when {
             code in KeyEvent.KEYCODE_A..KeyEvent.KEYCODE_Z || code == KeyEvent.KEYCODE_SPACE ||
                 code == KeyEvent.KEYCODE_SHIFT_LEFT || code == KeyEvent.KEYCODE_ALT_LEFT ||
@@ -52,10 +56,11 @@ internal object KeypadDetector {
 
             KeyEvent.isGamepadButton(code) -> KeypadModule.GamePad
 
-            code in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 || code == KeyEvent.KEYCODE_STAR || code == KeyEvent.KEYCODE_POUND ->
-                KeypadModule.T9
+            isT9Key(code) -> KeypadModule.T9
 
             else -> null
         }
     }
+
+    private fun isT9Key(code: Int) = code in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 || code == KeyEvent.KEYCODE_STAR || code == KeyEvent.KEYCODE_POUND
 }

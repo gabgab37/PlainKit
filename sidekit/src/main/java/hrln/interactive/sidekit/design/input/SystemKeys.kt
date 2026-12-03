@@ -14,7 +14,11 @@ import android.view.KeyEvent
  *   keypads with a menu key work too.
  */
 object SystemKeys {
-    fun isBack(event: KeyEvent): Boolean = event.keyCode == KeyEvent.KEYCODE_CALL
+    /**
+     * Only the Sidephone's CALL is Back. Other keypads (Qin F21 Pro) have a real Back key, and
+     * their green key must still answer and place calls.
+     */
+    fun isBack(event: KeyEvent): Boolean = event.keyCode == KeyEvent.KEYCODE_CALL && event.device?.name?.startsWith("gxa535") != false
 
     fun isOptions(event: KeyEvent): Boolean = isOptions(event.keyCode)
 
