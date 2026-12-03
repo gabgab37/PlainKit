@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Messaging: conversations",
+    "packages": ["com.android.messaging"],
+    "whenPresent": ["id:conversation_name"],
+    "itemTitle": "id:conversation_name",
+    "itemSecondary": "id:conversation_snippet",
+    "hide": ["id:conversation_timestamp"],
+    "actions": [{ "select": "id:start_new_conversation_button", "tone": "primary" }]
+  },
+  {
+    "name": "Messaging: conversation",
+    "packages": ["com.android.messaging"],
+    "whenPresent": ["id:compose_message_text"],
+    "itemTitle": "id:message_text",
+    "itemSecondary": "id:message_status",
+    "actions": [{ "select": "id:send_message_button", "tone": "secondary" }],
+    "options": ["id:attach_media_button", "id:self_send_icon"]
+  },
+  {
+    "name": "Dialer: call history",
+    "packages": ["com.android.dialer"],
+    "whenPresent": ["id:call_location_and_date"],
+    "itemTitle": "id:name",
+    "itemSecondary": "id:call_location_and_date",
+    "hide": ["id:call_log_day_group_label"]
+  },
+  {
+    "name": "Dialer: contacts",
+    "packages": ["com.android.dialer"],
+    "whenPresent": ["id:contact_name"],
+    "itemTitle": "id:contact_name"
+  },
+  {
+    "name": "Dialer: search",
+    "packages": ["com.android.dialer"],
+    "priority": 5,
+    "whenPresent": ["id:primary", "id:secondary"],
+    "itemTitle": "id:primary",
+    "itemSecondary": "id:secondary"
+  },
+  {
+    "name": "Clock: alarms",
+    "packages": ["com.android.deskclock"],
+    "whenPresent": ["id:alarms_recycler_view"],
+    "list": "id:alarms_recycler_view",
+    "itemTitle": "id:digital_clock",
+    "itemSecondary": "id:days_of_week",
+    "actions": [{ "select": "id:fab", "tone": "primary" }]
+  }
+]

@@ -30,6 +30,7 @@ import hrln.interactive.sidekit.apps.sidenotes.sidenotesGraph
 import hrln.interactive.sidekit.apps.sideport.SideportLinks
 import hrln.interactive.sidekit.apps.sideport.openPorted
 import hrln.interactive.sidekit.apps.sideport.sideportGraph
+import hrln.interactive.sidekit.apps.sideport.registry.DumberApps
 import hrln.interactive.sidekit.apps.sideticks.sideticksGraph
 import hrln.interactive.sidekit.apps.sideweather.sideweatherGraph
 import hrln.interactive.sidekit.apps.translate.translateGraph
@@ -78,7 +79,15 @@ fun SidekitNavHost(
             val context = androidx.compose.ui.platform.LocalContext.current
             LauncherRoute(
                 searchRequest = searchRequests,
-                onOpenApp = { app -> navController.navigate(app.route) { launchSingleTop = true } },
+                // On Dumber OS the ROM's own apps replace Sidekit's duplicates, drawn by Sideport.
+                onOpenApp = { app ->
+                    val ported = DumberApps.replacement(context, app)
+                    when {
+                        ported == null -> navController.navigate(app.route) { launchSingleTop = true }
+                        // If the projection can't start, Sideport explains why.
+                        openPorted(context, ported) != null -> navController.navigate(SubApp.Sideport.route) { launchSingleTop = true }
+                    }
+                },
                 // Ported apps open straight into their projection; if that can't start, Sideport explains why.
                 onOpenPorted = { app -> if (openPorted(context, app) != null) navController.navigate(SubApp.Sideport.route) { launchSingleTop = true } },
                 // Native apps are their own APK: launch them explicitly and pass this build's config authority.
