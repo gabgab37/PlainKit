@@ -23,11 +23,13 @@ object DumberApps {
     /** Dumber OS ships Key Navigator as a system app; its package was renamed in 0.18. */
     private val markers = listOf("com.dumbermini.keynavigator", "eu.dumbdroid.bankidkeys")
 
+    fun active(context: Context): Boolean = markers.any { context.packageManager.isInstalled(it) }
+
     /** The ported app to open for [app], added to Sideport on first use; null opens Sidekit's own. */
     fun replacement(context: Context, app: SubApp): PortedApp? {
         val port = ports[app] ?: return null
         val pm = context.packageManager
-        if (markers.none { pm.isInstalled(it) }) return null
+        if (!active(context)) return null
         val launch = pm.getLaunchIntentForPackage(port.packageName) ?: return null
         val apps = PortedApps.get(context)
         apps.get(port.packageName)?.let { return it }

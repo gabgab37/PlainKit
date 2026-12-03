@@ -39,7 +39,11 @@ internal fun roleAccess(role: String, @StringRes title: Int, @StringRes reason: 
 
 internal val homeAccess = roleAccess(RoleManager.ROLE_HOME, R.string.onboarding_set_home, R.string.onboarding_set_home_reason)
 
-internal fun setupAccess(): List<SetupAccess> {
+/**
+ * On Dumber OS ([dumberOs]) the ROM's Messages stays the SMS app, so Plainkit doesn't ask for that
+ * role, and asks for Sideport instead, which draws the ROM's apps.
+ */
+internal fun setupAccess(dumberOs: Boolean = false): List<SetupAccess> {
     fun runtime(@StringRes title: Int, @StringRes reason: Int, vararg permissions: String) = SetupAccess(
         title,
         reason,
@@ -54,7 +58,11 @@ internal fun setupAccess(): List<SetupAccess> {
     }
     return buildList {
         add(special(R.string.onboarding_access_back_key, R.string.onboarding_access_back_key_reason, Settings.ACTION_ACCESSIBILITY_SETTINGS, check = accessibility("KeypadAccessibilityService")))
-        add(roleAccess(RoleManager.ROLE_SMS, R.string.onboarding_access_sms_app, R.string.onboarding_access_sms_app_reason))
+        if (dumberOs) {
+            add(special(R.string.sideport_service_label, R.string.sideport_service_summary, Settings.ACTION_ACCESSIBILITY_SETTINGS, check = accessibility("SideportService")))
+        } else {
+            add(roleAccess(RoleManager.ROLE_SMS, R.string.onboarding_access_sms_app, R.string.onboarding_access_sms_app_reason))
+        }
         add(runtime(R.string.onboarding_access_sms, R.string.onboarding_access_sms_reason, READ_SMS, SEND_SMS, RECEIVE_SMS, RECEIVE_MMS, RECEIVE_WAP_PUSH))
         add(runtime(R.string.onboarding_access_contacts, R.string.onboarding_access_contacts_reason, READ_CONTACTS, READ_CALL_LOG, CALL_PHONE))
         if (Build.VERSION.SDK_INT >= 33) add(runtime(R.string.onboarding_access_notifications, R.string.onboarding_access_notifications_reason, POST_NOTIFICATIONS))

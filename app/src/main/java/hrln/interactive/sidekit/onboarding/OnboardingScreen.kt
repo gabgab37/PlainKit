@@ -24,6 +24,7 @@ import hrln.interactive.sidekit.R
 import hrln.interactive.sidekit.apps.everyday.CompactRowHeight
 import hrln.interactive.sidekit.apps.settings.*
 import hrln.interactive.sidekit.apps.settings.themeLabels
+import hrln.interactive.sidekit.apps.sideport.registry.DumberApps
 import hrln.interactive.sidekit.apps.sideport.registry.PortedApps
 import hrln.interactive.sidekit.design.action.ActionTone
 import hrln.interactive.sidekit.design.action.SideAction
@@ -53,7 +54,7 @@ internal fun OnboardingScreen(onFinish: () -> Unit, replay: Boolean = false) {
     var tourIndex by rememberSaveable { mutableIntStateOf(0) }
     val modules = remember(keypad?.module) { orderedModules(keypad?.module ?: KeypadModule.T9) }
     LaunchedEffect(keypad?.module) { tourIndex = 0 }
-    val access = remember { setupAccess() }
+    val access = remember { setupAccess(DumberApps.active(context)) }
     val requested = remember { mutableStateListOf<Int>() }
     val result = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { revision++ }
     val permissionResult = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
