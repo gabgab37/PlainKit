@@ -62,6 +62,9 @@ object Interpreter {
         val footer = ArrayList<Block>()
         val keys = HashMap<String, Int>()
         val buttons = ArrayList<ButtonBlock>()
+
+        /** A screen you type on is a conversation: its rows are messages to read whole. Lists stay compact. */
+        val conversation = root.find { it.editable } != null
         val consumed = HashSet<Int>()
         var unlabelled = 0
         val extents = HashMap<Int, IntRect>()
@@ -304,6 +307,7 @@ object Interpreter {
                 selected = n.selected,
                 enabled = n.enabled,
                 inList = inList,
+                expand = conversation && inList,
             )
         }
 

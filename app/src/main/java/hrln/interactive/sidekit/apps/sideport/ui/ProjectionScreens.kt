@@ -219,8 +219,8 @@ private fun BlockRow(block: Block, modifier: Modifier, actions: ProjectionAction
                 block.selected || block.checked == true -> ItemColour.Secondary
                 else -> ItemColour.Primary
             }
-            // A row is one line; a long one (a message, a chat preview) shows whole in a card instead.
-            if (block.title.length + (secondary?.length ?: 0) > LONG_ROW || '\n' in block.title) {
+            // A message in a conversation shows whole in a card; chat lists and settings stay one line.
+            if (block.expand && (block.title.length + (secondary?.length ?: 0) > LONG_ROW || '\n' in block.title)) {
                 val press = block.click?.let { { actions.press(block) } }
                 SidekitCard(
                     if (block.longClick != null) modifier.fillMaxWidth().combinedClickable(onClick = { actions.press(block) }, onLongClick = { actions.press(block, long = true) }) else modifier.fillMaxWidth(),
@@ -447,5 +447,5 @@ fun OriginalPill(label: String, onClick: () -> Unit) {
     }
 }
 
-/** Characters a projected row fits on its one line; longer rows show whole in a card. */
+/** Characters a projected row fits on its one line; longer messages show whole in a card. */
 private const val LONG_ROW = 28

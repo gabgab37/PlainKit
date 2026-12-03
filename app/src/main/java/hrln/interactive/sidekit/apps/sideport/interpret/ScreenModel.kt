@@ -40,6 +40,8 @@ data class ItemBlock(
     val enabled: Boolean = true,
     /** Part of the main scrolling list (stitched across scrolls), not the fixed part of the screen. */
     val inList: Boolean = false,
+    /** Content to read in full (a message in a conversation), not a row that opens something. */
+    val expand: Boolean = false,
 ) : Block
 
 data class FieldBlock(
