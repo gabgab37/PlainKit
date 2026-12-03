@@ -9,6 +9,12 @@
     <string name="settings_grid">Grille</string>
     <string name="settings_compact_layout">Affichage compact</string>
     <string name="settings_ui_size">Taille de l’interface</string>
+    <string name="settings_theme">Thème</string>
+    <string name="settings_theme_system">Système</string>
+    <string name="settings_theme_light">Clair</string>
+    <string name="settings_theme_dark">Sombre</string>
+    <string name="settings_theme_qin_white">Qin blanc</string>
+    <string name="settings_theme_qin_black">Qin noir</string>
     <string name="settings_on">Oui</string>
     <string name="settings_off">Non</string>
     <string name="settings_home_app">Écran d’accueil</string>

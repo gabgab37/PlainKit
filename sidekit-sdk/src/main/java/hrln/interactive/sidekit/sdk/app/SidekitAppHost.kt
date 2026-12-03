@@ -7,7 +7,6 @@ import androidx.compose.ui.platform.LocalContext
 import hrln.interactive.sidekit.design.action.ChromeState
 import hrln.interactive.sidekit.design.canvas.SidekitCanvas
 import hrln.interactive.sidekit.design.input.Keypad
-import hrln.interactive.sidekit.design.theme.SidekitColors
 import hrln.interactive.sidekit.design.theme.SidekitSpacing
 import hrln.interactive.sidekit.design.theme.SidekitTheme
 import hrln.interactive.sidekit.sdk.theme.SidekitThemeStore
@@ -31,7 +30,7 @@ fun SidekitAppHost(
         if (config.compact) SidekitSpacing.Compact else SidekitSpacing()
     }
     SidekitTheme(
-        colors = SidekitColors.materialYou(LocalContext.current, isSystemInDarkTheme()),
+        colors = config.mode.colors(LocalContext.current, isSystemInDarkTheme()),
         spacing = spacing
     ) {
         SidekitCanvas(chrome = chrome, keypad = keypad, uiScale = config.uiScale) { content() }

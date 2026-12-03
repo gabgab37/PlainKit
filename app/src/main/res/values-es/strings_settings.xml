@@ -9,6 +9,12 @@
     <string name="settings_grid">Cuadrícula</string>
     <string name="settings_compact_layout">Diseño compacto</string>
     <string name="settings_ui_size">Tamaño de la interfaz</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_theme_qin_white">Qin blanco</string>
+    <string name="settings_theme_qin_black">Qin negro</string>
     <string name="settings_on">Sí</string>
     <string name="settings_off">No</string>
     <string name="settings_home_app">App de inicio</string>

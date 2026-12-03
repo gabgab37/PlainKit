@@ -28,6 +28,7 @@ import hrln.interactive.sidekit.design.action.SideAction
 import hrln.interactive.sidekit.design.action.withNotice
 import hrln.interactive.sidekit.design.components.*
 import hrln.interactive.sidekit.design.theme.SidekitTheme
+import hrln.interactive.sidekit.design.theme.ThemeMode
 import hrln.interactive.sidekit.navigation.SubApp
 import hrln.interactive.sidekit.onboarding.OnboardingScreen
 import hrln.interactive.sidekit.sdk.theme.UI_SCALES
@@ -40,7 +41,6 @@ fun NavGraphBuilder.settingsGraph(nav: NavHostController) {
         SettingsHome(
             onHome = { nav.popBackStack() },
             onAbout = { nav.navigate("${SubApp.Settings.route}/about") },
-            onCaseColour = { nav.navigate("${SubApp.Settings.route}/case-colour") },
             onSetup = { nav.navigate("${SubApp.Settings.route}/setup") },
             onHiddenApps = { nav.navigate("${SubApp.Settings.route}/hidden-apps") },
             onSystem = { nav.navigate("${SubApp.Settings.route}/system") },
@@ -61,11 +61,10 @@ fun NavGraphBuilder.settingsGraph(nav: NavHostController) {
 }
 
 @Composable
-internal fun SettingsHome(onHome: () -> Unit, onAbout: () -> Unit, onCaseColour: () -> Unit = {}, onSetup: () -> Unit = {}, onHiddenApps: () -> Unit = {}, onSystem: () -> Unit = {}, onKeyboard: () -> Unit = {}, onArrange: () -> Unit = {}, onLanguage: () -> Unit = {}) {
+internal fun SettingsHome(onHome: () -> Unit, onAbout: () -> Unit, onSetup: () -> Unit = {}, onHiddenApps: () -> Unit = {}, onSystem: () -> Unit = {}, onKeyboard: () -> Unit = {}, onArrange: () -> Unit = {}, onLanguage: () -> Unit = {}) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val prefs = remember { SidekitPreferences(context) }
-    val caseColour = rememberCaseColour(prefs)
     var revision by remember { mutableIntStateOf(0) }
     var message by remember { mutableStateOf<String?>(null) }
     LifecycleResumeEffect(Unit) {
@@ -83,6 +82,7 @@ internal fun SettingsHome(onHome: () -> Unit, onAbout: () -> Unit, onCaseColour:
     val listLayout = remember(revision) { prefs.listLayout }
     val compactLayout = remember(revision) { prefs.compactLayout }
     val uiScale = remember(revision) { prefs.uiScale }
+    val themeMode = remember(revision) { prefs.themeMode }
     val list = rememberLazyListState()
     val actions = withNotice(message, { message = null }, listOf(SideAction.back("home", stringResource(R.string.settings_home), onHome)))
     SidekitScaffold(stringResource(R.string.settings_title), actions = actions) { padding ->
@@ -112,7 +112,13 @@ internal fun SettingsHome(onHome: () -> Unit, onAbout: () -> Unit, onCaseColour:
             item { SidekitItem(stringResource(R.string.settings_home_app), Modifier.height(CompactRowHeight).listFade(list, 3), secondary = if (home) "Sidekit" else stringResource(R.string.settings_choose), secondaryToEnd = true, onClick = { open(Settings.ACTION_HOME_SETTINGS) }) }
             // Everything below opens another page: full-height rows with a link arrow.
             item { SidekitItem(stringResource(R.string.settings_arrange_apps), Modifier.listFade(list, 4), showLinkArrow = true, onClick = onArrange) }
-            item { SidekitItem(stringResource(R.string.settings_case_colour), Modifier.listFade(list, 5), secondary = caseColour?.displayLabel() ?: stringResource(R.string.settings_original_blue), showLinkArrow = true, onClick = onCaseColour) }
+            // Theme: System, Light, Dark (Material You) or the Qin's white and black shells.
+            item {
+                SidekitItem(stringResource(R.string.settings_theme), Modifier.height(CompactRowHeight).listFade(list, 5), secondary = stringResource(themeLabels.getValue(themeMode)), secondaryToEnd = true, onClick = {
+                    prefs.themeMode = ThemeMode.entries[(prefs.themeMode.ordinal + 1) % ThemeMode.entries.size]
+                    revision++
+                })
+            }
             // All keypad preferences live together on the Keyboard page, with a separate key guide.
             item { SidekitItem(stringResource(R.string.settings_keyboard), Modifier.listFade(list, 6), showLinkArrow = true, onClick = onKeyboard) }
             item { SidekitItem(stringResource(R.string.language_title), secondary = languageSummary(), showLinkArrow = true, onClick = onLanguage) }
@@ -216,3 +222,11 @@ private fun AboutScreen(back: () -> Unit) {
         }
     }
 }
+
+private val themeLabels = mapOf(
+    ThemeMode.System to R.string.settings_theme_system,
+    ThemeMode.Light to R.string.settings_theme_light,
+    ThemeMode.Dark to R.string.settings_theme_dark,
+    ThemeMode.QinWhite to R.string.settings_theme_qin_white,
+    ThemeMode.QinBlack to R.string.settings_theme_qin_black
+)

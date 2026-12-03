@@ -1,5 +1,7 @@
 package hrln.interactive.sidekit.sdk.theme
 
+import hrln.interactive.sidekit.design.theme.ThemeMode
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -18,7 +20,8 @@ data class SidekitThemeConfig(
     val caseColour: CaseColour? = null,
     val compact: Boolean = false,
     /** Interface size, one of [UI_SCALES]. */
-    val uiScale: Float = 1f
+    val uiScale: Float = 1f,
+    val mode: ThemeMode = ThemeMode.System
 )
 
 /** The interface sizes Settings cycles through: small for more content, large for readability. */
@@ -59,12 +62,13 @@ class SharedPreferencesSidekitThemeStore(
     override fun read(): SidekitThemeConfig = SidekitThemeConfig(
         caseColour = CaseColour.named(prefs.getString(KEY_CASE_COLOUR, null)),
         compact = prefs.getBoolean(KEY_COMPACT_LAYOUT, false),
-        uiScale = prefs.getFloat(KEY_UI_SCALE, 1f)
+        uiScale = prefs.getFloat(KEY_UI_SCALE, 1f),
+        mode = ThemeMode.named(prefs.getString(KEY_THEME_MODE, null))
     )
 
     override fun observe(onChange: (SidekitThemeConfig) -> Unit): () -> Unit {
         val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-            if (key == null || key == KEY_CASE_COLOUR || key == KEY_COMPACT_LAYOUT || key == KEY_UI_SCALE) onChange(read())
+            if (key == null || key == KEY_CASE_COLOUR || key == KEY_COMPACT_LAYOUT || key == KEY_UI_SCALE || key == KEY_THEME_MODE) onChange(read())
         }
         prefs.registerOnSharedPreferenceChangeListener(listener)
         return { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
@@ -75,6 +79,7 @@ class SharedPreferencesSidekitThemeStore(
             .putString(KEY_CASE_COLOUR, config.caseColour?.name)
             .putBoolean(KEY_COMPACT_LAYOUT, config.compact)
             .putFloat(KEY_UI_SCALE, config.uiScale)
+            .putString(KEY_THEME_MODE, config.mode.name)
             .apply()
     }
 
@@ -82,6 +87,7 @@ class SharedPreferencesSidekitThemeStore(
         const val KEY_CASE_COLOUR = "case_colour"
         const val KEY_COMPACT_LAYOUT = "compact_layout"
         const val KEY_UI_SCALE = "ui_scale"
+        const val KEY_THEME_MODE = "theme_mode"
     }
 }
 

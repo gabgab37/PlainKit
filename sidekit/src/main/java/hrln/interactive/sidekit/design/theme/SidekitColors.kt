@@ -113,3 +113,65 @@ fun readableContentOn(background: Color): Color = if (background.luminance() > C
 /** Black or white by the fill's luminance, so labels stay readable on any palette, light or dark. */
 @Suppress("UnusedReceiverParameter")
 fun SidekitColors.contentColorFor(background: Color): Color = readableContentOn(background)
+
+/**
+ * The theme Settings offers. System, Light and Dark use Material You from the wallpaper; Qin white
+ * and Qin black are fixed monochrome palettes that match the two Qin F21 Pro shells.
+ */
+enum class ThemeMode {
+    System, Light, Dark, QinWhite, QinBlack;
+
+    fun colors(context: Context, systemDark: Boolean): SidekitColors = when (this) {
+        System -> SidekitColors.materialYou(context, systemDark)
+        Light -> SidekitColors.materialYou(context, false)
+        Dark -> SidekitColors.materialYou(context, true)
+        QinWhite -> SidekitColors(
+            primaryA1 = Color(0xFF1C1C1C),
+            primaryA2 = Color(0xFF3A3A3A),
+            primaryA3 = Color(0xFF5C5C5C),
+            successA1 = Color(0xFF4A4A4A),
+            successA2 = Color(0xFF6E6E6E),
+            successA3 = Color(0xFFBDBDBD),
+            infoA1 = Color(0xFF4A4A4A),
+            infoA2 = Color(0xFF6E6E6E),
+            infoA3 = Color(0xFFBDBDBD),
+            dangerA1 = Color(0xFFB3261E),
+            dangerA2 = Color(0xFFB3261E),
+            dangerA3 = Color(0xFFF9DEDC),
+            warningA1 = Color(0xFF8C5A00),
+            warningA2 = Color(0xFF8C5A00),
+            warningA3 = Color(0xFFFFDDB3),
+            surfaceA1 = Color(0xFFFFFFFF),
+            surfaceA2 = Color(0xFFF0F0F0),
+            surfaceA3 = Color(0xFFDDDDDD),
+            surfaceA4 = Color(0xFFC6C6C6),
+            surfaceA5 = Color(0xFFA8A8A8),
+            surfaceA6 = Color(0xFF555555),
+            dark = Color(0xFFFFFFFF),
+            light = Color(0xFF111111)
+        )
+        QinBlack -> SidekitColors(
+            primaryA1 = Color(0xFFEDEDED),
+            primaryA2 = Color(0xFFD0D0D0),
+            primaryA3 = Color(0xFFFFFFFF),
+            successA1 = Color(0xFF4A4A4A),
+            successA2 = Color(0xFF9E9E9E),
+            successA3 = Color(0xFFD6D6D6),
+            infoA1 = Color(0xFF4A4A4A),
+            infoA2 = Color(0xFF9E9E9E),
+            infoA3 = Color(0xFFD6D6D6),
+            surfaceA1 = Color(0xFF000000),
+            surfaceA2 = Color(0xFF1A1A1A),
+            surfaceA3 = Color(0xFF2E2E2E),
+            surfaceA4 = Color(0xFF454545),
+            surfaceA5 = Color(0xFF616161),
+            surfaceA6 = Color(0xFFB0B0B0),
+            dark = Color(0xFF000000),
+            light = Color(0xFFFFFFFF)
+        )
+    }
+
+    companion object {
+        fun named(name: String?): ThemeMode = entries.firstOrNull { it.name == name } ?: System
+    }
+}

@@ -12,6 +12,7 @@ import hrln.interactive.sidekit.sdk.theme.SharedPreferencesSidekitThemeStore
 import hrln.interactive.sidekit.sdk.theme.SidekitThemeStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import hrln.interactive.sidekit.design.theme.ThemeMode
 
 /** Small preferences, also consumed by the launcher and the activity's existing keypad. */
 class SidekitPreferences(context: Context) {
@@ -68,6 +69,12 @@ class SidekitPreferences(context: Context) {
         get() = prefs.getBoolean("compact_layout", false)
         set(value) {
             prefs.edit().putBoolean("compact_layout", value).apply()
+        }
+
+    var themeMode: ThemeMode
+        get() = ThemeMode.named(prefs.getString("theme_mode", null))
+        set(value) {
+            prefs.edit().putString("theme_mode", value.name).apply()
         }
 
     /** Interface size; see `UI_SCALES` in the SDK. */
