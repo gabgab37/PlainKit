@@ -219,7 +219,19 @@ private fun BlockRow(block: Block, modifier: Modifier, actions: ProjectionAction
                 block.selected || block.checked == true -> ItemColour.Secondary
                 else -> ItemColour.Primary
             }
-            if (block.longClick != null) {
+            // A row is one line; a long one (a message, a chat preview) shows whole in a card instead.
+            if (block.title.length + (secondary?.length ?: 0) > LONG_ROW || '\n' in block.title) {
+                val press = block.click?.let { { actions.press(block) } }
+                SidekitCard(
+                    if (block.longClick != null) modifier.fillMaxWidth().combinedClickable(onClick = { actions.press(block) }, onLongClick = { actions.press(block, long = true) }) else modifier.fillMaxWidth(),
+                    onClick = if (block.longClick != null) null else press
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        SidekitText(block.title, style = SidekitTheme.typography.bodySmall, maxLines = Int.MAX_VALUE)
+                        secondary?.let { SidekitText(it, style = SidekitTheme.typography.caption, color = SidekitTheme.colors.surfaceA6, maxLines = Int.MAX_VALUE) }
+                    }
+                }
+            } else if (block.longClick != null) {
                 val moreLabel = stringResource(R.string.sideport_more_for, block.title)
                 SidekitItem(
                     block.title,
@@ -434,3 +446,6 @@ fun OriginalPill(label: String, onClick: () -> Unit) {
         SidekitText("Plainkit", style = SidekitTheme.typography.small)
     }
 }
+
+/** Characters a projected row fits on its one line; longer rows show whole in a card. */
+private const val LONG_ROW = 28

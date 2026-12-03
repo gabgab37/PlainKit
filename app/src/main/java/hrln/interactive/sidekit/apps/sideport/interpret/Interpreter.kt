@@ -274,7 +274,8 @@ object Interpreter {
             val secondaryNode = recipe?.itemSecondary?.let { sel -> n.find(sel::matches) }
             // Apps that draw rows themselves (Telegram) describe a whole row in one string: split it.
             val texts = n.texts().let { t ->
-                val split = recipe?.itemSplit
+                // A row known only by its description (Telegram's chat list) may use its own separator.
+                val split = (if (n.text.isNullOrBlank()) recipe?.descSplit else null) ?: recipe?.itemSplit
                 if (split == null || titleNode != null || t.size != 1) t else t[0].split(split).map { it.trim() }.filter { it.isNotEmpty() }
             }
             val title = titleNode?.label ?: texts.firstOrNull()

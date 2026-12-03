@@ -2,7 +2,8 @@
   {
     "name": "Telegram: chats and settings",
     "packages": ["org.telegram.messenger", "org.telegram.messenger.web"],
-    "itemSplit": "\\n|(?<!\\b(?:Dr|Dott|Dott\\.ssa|Sig|Sig\\.ra|Prof|Ing|Avv|Mr|Mrs|Ms|St))\\. "
+    "itemSplit": "\\n",
+    "descSplit": "(?<!\\b(?:Dr|Dott|Dott\\.ssa|Sig|Sig\\.ra|Prof|Ing|Avv|Mr|Mrs|Ms|St))\\. "
   },
   {
     "name": "Telegram: conversation",

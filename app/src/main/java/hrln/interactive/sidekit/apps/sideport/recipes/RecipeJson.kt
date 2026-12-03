@@ -23,7 +23,7 @@ import java.io.File
  *   "options": [{ "select": "id:android:id/button3" }]
  * }
  * ```
- * Other keys: `screen`, `hide` (array of selectors), `list`, `itemTitle`, `itemSecondary`, `itemSplit`,
+ * Other keys: `screen`, `hide` (array of selectors), `list`, `itemTitle`, `itemSecondary`, `itemSplit`, `descSplit`,
  * `priority`. An action may set `label` to rename the button.
  */
 object RecipeJson {
@@ -49,6 +49,7 @@ object RecipeJson {
         itemTitle = o.selector("itemTitle"),
         itemSecondary = o.selector("itemSecondary"),
         itemSplit = o.optString("itemSplit").takeIf { it.isNotEmpty() }?.toRegex(),
+        descSplit = o.optString("descSplit").takeIf { it.isNotEmpty() }?.toRegex(),
         actions = o.optJSONArray("actions")?.actions().orEmpty(),
         options = o.optJSONArray("options")?.actions().orEmpty(),
         priority = o.optInt("priority", 0),
