@@ -74,14 +74,20 @@ fun SidekitCanvas(
     modifier: Modifier = Modifier,
     chrome: ChromeState = remember { ChromeState() },
     keypad: Keypad? = null,
+    /**
+     * Interface size: below 1 the whole design shrinks and more fits on screen, above 1 it grows.
+     * Text, spacing, corners and the action bar scale together, so proportions stay right.
+     */
+    uiScale: Float = 1f,
     content: @Composable () -> Unit,
 ) {
     BoxWithConstraints(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
-        val scale = SidephoneCanvas.density(constraints.maxWidth, constraints.maxHeight)
-        if (constraints.maxWidth - SidephoneCanvas.WIDTH * scale >= 1f) Box(Modifier.fillMaxSize().background(SidekitTheme.colors.dark))
+        val scale = SidephoneCanvas.density(constraints.maxWidth, constraints.maxHeight) * uiScale
+        val width = SidephoneCanvas.WIDTH / uiScale
+        if (constraints.maxWidth - width * scale >= 1f) Box(Modifier.fillMaxSize().background(SidekitTheme.colors.dark))
         CompositionLocalProvider(
             LocalDensity provides Density(density = scale, fontScale = 1f),
             LocalChrome provides chrome,
@@ -93,7 +99,7 @@ fun SidekitCanvas(
                 modifier = Modifier
                     // Design width, full height: with this density the width is exactly 480 on any
                     // screen at least 3:4 tall, and the height is 640 or more.
-                    .width(SidephoneCanvas.WIDTH.dp)
+                    .width(width.dp)
                     .fillMaxHeight()
                     .onFocusChanged { hasFocus.value = it.hasFocus }
                     // Screens slide during navigation; keep them inside the panel.

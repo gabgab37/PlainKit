@@ -9,6 +9,7 @@
     <string name="settings_list">List</string>
     <string name="settings_grid">Grid</string>
     <string name="settings_compact_layout">Compact layout</string>
+    <string name="settings_ui_size">Interface size</string>
     <string name="settings_on">On</string>
     <string name="settings_off">Off</string>
     <string name="settings_home_app">Home app</string>

@@ -34,6 +34,6 @@ fun SidekitAppHost(
         colors = SidekitColors.materialYou(LocalContext.current, isSystemInDarkTheme()),
         spacing = spacing
     ) {
-        SidekitCanvas(chrome = chrome, keypad = keypad) { content() }
+        SidekitCanvas(chrome = chrome, keypad = keypad, uiScale = config.uiScale) { content() }
     }
 }

@@ -16,8 +16,13 @@ import hrln.interactive.sidekit.sdk.config.SidekitPreferenceFiles
 /** The theme choices a Sidekit-native app needs to render like its host. */
 data class SidekitThemeConfig(
     val caseColour: CaseColour? = null,
-    val compact: Boolean = false
+    val compact: Boolean = false,
+    /** Interface size, one of [UI_SCALES]. */
+    val uiScale: Float = 1f
 )
+
+/** The interface sizes Settings cycles through: small for more content, large for readability. */
+val UI_SCALES = listOf(0.8f, 0.9f, 1f, 1.15f, 1.3f)
 
 /**
  * Reads and (when it owns the configuration) writes the Sidekit theme.
@@ -35,6 +40,8 @@ interface SidekitThemeStore {
     fun writeCaseColour(colour: CaseColour?) = write(read().copy(caseColour = colour))
 
     fun writeCompact(compact: Boolean) = write(read().copy(compact = compact))
+
+    fun writeUiScale(scale: Float) = write(read().copy(uiScale = scale))
 }
 
 /**
@@ -51,12 +58,13 @@ class SharedPreferencesSidekitThemeStore(
 
     override fun read(): SidekitThemeConfig = SidekitThemeConfig(
         caseColour = CaseColour.named(prefs.getString(KEY_CASE_COLOUR, null)),
-        compact = prefs.getBoolean(KEY_COMPACT_LAYOUT, false)
+        compact = prefs.getBoolean(KEY_COMPACT_LAYOUT, false),
+        uiScale = prefs.getFloat(KEY_UI_SCALE, 1f)
     )
 
     override fun observe(onChange: (SidekitThemeConfig) -> Unit): () -> Unit {
         val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-            if (key == null || key == KEY_CASE_COLOUR || key == KEY_COMPACT_LAYOUT) onChange(read())
+            if (key == null || key == KEY_CASE_COLOUR || key == KEY_COMPACT_LAYOUT || key == KEY_UI_SCALE) onChange(read())
         }
         prefs.registerOnSharedPreferenceChangeListener(listener)
         return { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
@@ -66,12 +74,14 @@ class SharedPreferencesSidekitThemeStore(
         prefs.edit()
             .putString(KEY_CASE_COLOUR, config.caseColour?.name)
             .putBoolean(KEY_COMPACT_LAYOUT, config.compact)
+            .putFloat(KEY_UI_SCALE, config.uiScale)
             .apply()
     }
 
     private companion object {
         const val KEY_CASE_COLOUR = "case_colour"
         const val KEY_COMPACT_LAYOUT = "compact_layout"
+        const val KEY_UI_SCALE = "ui_scale"
     }
 }
 

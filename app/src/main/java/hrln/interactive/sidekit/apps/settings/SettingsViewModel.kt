@@ -70,6 +70,13 @@ class SidekitPreferences(context: Context) {
             prefs.edit().putBoolean("compact_layout", value).apply()
         }
 
+    /** Interface size; see `UI_SCALES` in the SDK. */
+    var uiScale: Float
+        get() = prefs.getFloat("ui_scale", 1f)
+        set(value) {
+            prefs.edit().putFloat("ui_scale", value).apply()
+        }
+
     fun observeCompactLayout(onChange: () -> Unit): () -> Unit {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             if (key == "compact_layout" || key == null) onChange()
