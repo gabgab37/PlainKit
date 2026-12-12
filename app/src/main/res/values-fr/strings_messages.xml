@@ -7,7 +7,7 @@
     <string name="messages_make_default">Par défaut</string>
     <string name="messages_allow_contacts">Autoriser les contacts</string>
     <string name="messages_info_permission">Autorisez l\'accès aux SMS pour lire les conversations. Pour recevoir les SMS ici, choisissez Par défaut dans Options.</string>
-    <string name="messages_info_not_default">Sidemessage n\'est pas votre appli SMS par défaut : les nouveaux SMS arrivent d\'abord dans votre autre appli et ne peuvent pas être marqués comme lus ici. La lecture et l\'envoi fonctionnent toujours.</string>
+    <string name="messages_info_not_default">Messages n\'est pas votre appli SMS par défaut : les nouveaux SMS arrivent d\'abord dans votre autre appli et ne peuvent pas être marqués comme lus ici. La lecture et l\'envoi fonctionnent toujours.</string>
     <string name="messages_info_contacts">Autorisez les contacts dans Options pour afficher les noms à côté de vos SMS.</string>
     <string name="messages_empty">Aucune conversation</string>
     <string name="messages_back">Retour</string>

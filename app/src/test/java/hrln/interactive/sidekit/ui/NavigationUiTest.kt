@@ -39,19 +39,19 @@ class NavigationUiTest {
         SidekitPreviewFrame { SidekitNavHost(nav) }
     }
 
-    private fun openFromDock(app: SubApp) = compose.onAllNodesWithContentDescription(app.label).onLast().performClick()
+    private fun openFromDock(app: SubApp) = compose.onAllNodesWithContentDescription(app.label(androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>())).onLast().performClick()
 
     @Test fun sidenotesWriteSaveSwipeDeleteUndoAndGoHome() {
         launch()
         openFromDock(SubApp.Sidenotes)
-        compose.onNodeWithText("My Sidenotes").assertIsDisplayed()
+        compose.onNodeWithText("My notes").assertIsDisplayed()
 
-        // New note: the single action morphs into "← My Sidenotes"; typing splits out Save.
-        compose.onNodeWithContentDescription("New Sidenote").performClick()
+        // New note: the single action morphs into "← My notes"; typing splits out Save.
+        compose.onNodeWithContentDescription("New note").performClick()
         compose.onNodeWithTag(SidenotesTags.EDITOR).performTextInput("Groceries\nMilk")
         compose.onNodeWithContentDescription("Save note").performClick()
         compose.onNodeWithText("Groceries").assertIsDisplayed() // header follows the saved title
-        compose.onNodeWithText("My Sidenotes").performClick() // "← My Sidenotes" action
+        compose.onNodeWithText("My notes").performClick() // "← My notes" action
 
         // Back on the list: swipe the row left to reveal delete, tap it, then undo.
         compose.onNodeWithText("Milk").assertIsDisplayed()

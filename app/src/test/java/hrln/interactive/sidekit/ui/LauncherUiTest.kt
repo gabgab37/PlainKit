@@ -59,12 +59,12 @@ class LauncherUiTest {
         compose.onNodeWithText("9:19").assertIsDisplayed()
         compose.onNodeWithTag(LauncherTags.GRID).assertIsDisplayed()
         // The configured dock is the shared action bar: its buttons sit alongside the matching grid tiles.
-        dock.forEach { compose.onAllNodesWithContentDescription(it.label).assertCountEquals(2) }
+        dock.forEach { compose.onAllNodesWithContentDescription(it.label(androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>())).assertCountEquals(2) }
     }
 
     @Test fun dockButtonsOpenTheirApp() {
         launch()
-        compose.onAllNodesWithContentDescription("Sidenotes").onLast().performClick()
+        compose.onAllNodesWithContentDescription("Notes").onLast().performClick()
         assertEquals(listOf(SubApp.Sidenotes), opened)
     }
 
@@ -78,7 +78,7 @@ class LauncherUiTest {
         launch()
         compose.onNodeWithTag(LauncherTags.CLOCK).performTouchInput { longClick() }
         compose.onNodeWithTag(LauncherTags.LIST).assertIsDisplayed()
-        compose.onNodeWithText("Sideticks").performClick()
+        compose.onNodeWithText("Reminders").performClick()
         assertEquals(listOf(SubApp.Sideticks), opened)
     }
 

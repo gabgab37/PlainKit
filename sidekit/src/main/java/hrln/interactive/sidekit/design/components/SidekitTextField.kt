@@ -29,6 +29,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import hrln.interactive.sidekit.design.theme.drawFocusRing
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -198,14 +200,17 @@ fun SidekitTextField(
     val highlightColor = colors.emphasisA1.copy(alpha = 0.55f)
     // Read in the draw phase only: composing a word redraws the field, it doesn't recompose it.
     val highlight: () -> TextRange? = { if (focused && keypad?.session === session) keypad?.engine?.highlight else null }
+    val cardFocus = LocalFieldFocus.current
     BasicTextField(
         state = state,
         modifier = modifier
+            .then(if (cardFocus == null) Modifier.drawWithContent { drawContent(); if (focused) drawFocusRing(1f) } else Modifier)
             .focusRequester(focusRequester)
             .onFocusChanged { f ->
                 if (awaitingFocus && !f.isFocused) return@onFocusChanged
                 awaitingFocus = false
                 focused = f.isFocused
+                cardFocus?.value = f.isFocused
                 if (keypad == null || session == null) return@onFocusChanged
                 if (f.isFocused) {
                     keypad.session = session

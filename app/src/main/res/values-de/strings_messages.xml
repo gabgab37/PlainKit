@@ -7,7 +7,7 @@
     <string name="messages_make_default">Als Standard</string>
     <string name="messages_allow_contacts">Kontakte erlauben</string>
     <string name="messages_info_permission">Erlaube den Zugriff auf SMS, um Unterhaltungen zu lesen. Um SMS hier zu empfangen, wähle in den Optionen „Als Standard“.</string>
-    <string name="messages_info_not_default">Sidemessage ist nicht deine Standard-SMS-App. Neue SMS landen zuerst in deiner anderen App und können hier nicht als gelesen markiert werden. Lesen und Senden funktionieren trotzdem.</string>
+    <string name="messages_info_not_default">Nachrichten ist nicht deine Standard-SMS-App. Neue SMS landen zuerst in deiner anderen App und können hier nicht als gelesen markiert werden. Lesen und Senden funktionieren trotzdem.</string>
     <string name="messages_info_contacts">Erlaube in den Optionen den Zugriff auf Kontakte, um Namen neben deinen SMS anzuzeigen.</string>
     <string name="messages_empty">Noch keine Unterhaltungen</string>
     <string name="messages_back">Zurück</string>

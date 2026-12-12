@@ -163,7 +163,7 @@ internal fun OnboardingScreen(onFinish: () -> Unit, replay: Boolean = false) {
                         }
                     }
 
-                    3 -> hiddenAppChoices(context, hidden, ported, native = native) { prefs.hiddenApps = it }
+                    3 -> hiddenAppChoices(homeChoices(context, ported.filter { it.packageName !in DumberApps.replacedPackages(context) }, native = native), hidden) { prefs.hiddenApps = it }
 
                     4 -> {
                         item { Copy(stringResource(R.string.onboarding_access_title), stringResource(R.string.onboarding_access_body)) }

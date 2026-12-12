@@ -58,7 +58,7 @@ internal object SidekitIndication : IndicationNodeFactory {
             drawContent()
             val f = focus.value
             if (f > 0f) drawFocusRing(f)
-            if (pressed) drawRect(SidekitFocus.ring.copy(alpha = 0.12f))
+            if (pressed) drawRect(SidekitFocus.veil.copy(alpha = 0.12f))
         }
     }
 
@@ -84,8 +84,11 @@ fun DrawScope.drawFocusRing(progress: Float, cornerRadius: Float = SidekitFocus.
 
 /** Focus ring tokens. */
 object SidekitFocus {
-    /** The theme's content colour, set by [SidekitTheme]: white on dark, near black on light. */
-    var ring = Color.White
+    /** Orange in every theme, so the selected item stands out on any surface. */
+    val ring = Color(0xFFFF8A00)
+
+    /** The pressed veil: the theme's content colour, set by [SidekitTheme]. */
+    var veil = Color.White
         internal set
     val ringWidth = 5.dp
     val cornerRadius = ITEM_RADIUS

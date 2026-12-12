@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Sideport: Android apps redrawn as Sidekit apps. Sideport and Sidekit are product names. -->
 <resources>
-    <string name="sideport_service_label">Proyección de Sideport</string>
-    <string name="sideport_service_summary">Muestra las apps que añades a Sideport con el diseño de Plainkit</string>
-    <string name="sideport_service_description">Sideport abre las apps de Android que le añades como apps de Plainkit. Mientras una de esas apps está abierta, Sideport lee lo que hay en su pantalla y lo vuelve a dibujar con las listas y la barra de acciones de Plainkit, y pulsa los botones de la app y escribe en sus campos por ti. No lee nada cuando no hay ninguna app de Sideport abierta, y nada sale del teléfono.</string>
-    <string name="sideport_bridge_label">Chats y contenido de Sideport</string>
-    <string name="sideport_needs_service">Activa \"Proyección de Sideport\" en Accesibilidad y vuelve a abrir %1$s.</string>
-    <string name="sideport_not_installed">%1$s ya no está instalada. Mantenla pulsada en Sideport y elige Quitar de Sideport.</string>
+    <string name="sideport_service_label">Proyección de Plainport</string>
+    <string name="sideport_service_summary">Muestra las apps que añades a Plainport con el diseño de Plainkit</string>
+    <string name="sideport_service_description">Plainport abre las apps de Android que le añades como apps de Plainkit. Mientras una de esas apps está abierta, Plainport lee lo que hay en su pantalla y lo vuelve a dibujar con las listas y la barra de acciones de Plainkit, y pulsa los botones de la app y escribe en sus campos por ti. No lee nada cuando no hay ninguna app de Plainport abierta, y nada sale del teléfono.</string>
+    <string name="sideport_bridge_label">Chats y contenido de Plainport</string>
+    <string name="sideport_needs_service">Activa \"Proyección de Plainport\" en Accesibilidad y vuelve a abrir %1$s.</string>
+    <string name="sideport_not_installed">%1$s ya no está instalada. Mantenla pulsada en Plainport y elige Quitar de Plainport.</string>
     <string name="sideport_home">Inicio</string>
     <string name="sideport_add_app">Añadir app</string>
     <string name="sideport_intro">Añade una app de Android y se abrirá aquí como una app de Plainkit: sus pantallas redibujadas con las listas y la barra de acciones de Plainkit, y sus chats y música en Plainkit.</string>
@@ -31,7 +31,7 @@
     <string name="sideport_now_playing">Reproduciendo</string>
     <string name="sideport_keep">Conservar %1$s</string>
     <string name="sideport_open">Abrir</string>
-    <string name="sideport_remove_from">Quitar de Sideport</string>
+    <string name="sideport_remove_from">Quitar de Plainport</string>
     <string name="sideport_uninstall_app">Desinstalar app</string>
     <string name="sideport_app_info">Info. de la app</string>
     <string name="sideport_open_as">Abrir como</string>

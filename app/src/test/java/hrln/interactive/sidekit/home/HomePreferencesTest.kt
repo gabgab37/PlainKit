@@ -28,6 +28,7 @@ class HomePreferencesTest {
     @Before
     fun clearPrefs() {
         HomePreferences(context).reset()
+        HomePreferences(context).saveDock(null)
     }
 
     private fun fresh() = HomePreferences(context)
@@ -186,5 +187,19 @@ class HomePreferencesTest {
         unregister()
         home.move(allIds.first(), 1)
         assertEquals(2, calls)
+    }
+
+    @Test
+    fun `a dock chosen in Settings replaces the first four and can be reset`() {
+        val home = fresh()
+        val chosen = listOf("builtin:Photos", "builtin:Calculator")
+        home.saveDock(chosen)
+        assertEquals(chosen, home.dockFor(allIds))
+        assertTrue(home.isInDock("builtin:Photos"))
+        assertFalse(home.isInDock(SubApp.dock.first().visibilityId()))
+        // An app that is no longer known drops out of the dock.
+        assertEquals(listOf("builtin:Calculator"), home.dockFor(allIds - "builtin:Photos"))
+        home.saveDock(null)
+        assertEquals(SubApp.dock.map { it.visibilityId() }, home.dockFor(allIds))
     }
 }

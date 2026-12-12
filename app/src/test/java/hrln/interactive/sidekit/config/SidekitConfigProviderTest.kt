@@ -42,7 +42,7 @@ import org.robolectric.shadows.ShadowContentResolver
 @RunWith(RobolectricTestRunner::class)
 class SidekitConfigProviderTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val configUri = Uri.parse("content://${SidekitContract.AUTHORITY_STABLE}/${SidekitContract.PATH_CONFIG}")
+    private val configUri = Uri.parse("content://${SidekitContract.authorityForPackage(context.packageName)}/${SidekitContract.PATH_CONFIG}")
 
     @Before
     fun clearPreferences() {
@@ -173,8 +173,7 @@ class SidekitConfigProviderTest {
 
     @Test
     fun `a Sidekit build never uses its own provider as its host`() {
-        // The unit-test package is the stable Sidekit, so its own authority answers the probe.
-        assertEquals(SidekitContract.PACKAGE_STABLE, context.packageName)
+        // Plainkit has its own application id, so a stable Sidekit next to it must still be ignored.
         registerHost(SidekitContract.AUTHORITY_STABLE, SidekitConfig(caseColour = CaseColour.Lime.name))
         assertEquals(HostStatus.Available, SidekitConfigClient.status(context))
 

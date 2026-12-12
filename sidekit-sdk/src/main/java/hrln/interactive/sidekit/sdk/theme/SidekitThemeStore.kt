@@ -1,6 +1,7 @@
 package hrln.interactive.sidekit.sdk.theme
 
 import hrln.interactive.sidekit.design.theme.ThemeMode
+import hrln.interactive.sidekit.design.canvas.DEFAULT_UI_SCALE
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -20,7 +21,7 @@ data class SidekitThemeConfig(
     val caseColour: CaseColour? = null,
     val compact: Boolean = false,
     /** Interface size, one of [UI_SCALES]. */
-    val uiScale: Float = 1f,
+    val uiScale: Float = DEFAULT_UI_SCALE,
     val mode: ThemeMode = ThemeMode.System
 )
 
@@ -62,7 +63,7 @@ class SharedPreferencesSidekitThemeStore(
     override fun read(): SidekitThemeConfig = SidekitThemeConfig(
         caseColour = CaseColour.named(prefs.getString(KEY_CASE_COLOUR, null)),
         compact = prefs.getBoolean(KEY_COMPACT_LAYOUT, false),
-        uiScale = prefs.getFloat(KEY_UI_SCALE, 1f),
+        uiScale = prefs.getFloat(KEY_UI_SCALE, DEFAULT_UI_SCALE),
         mode = ThemeMode.named(prefs.getString(KEY_THEME_MODE, null))
     )
 

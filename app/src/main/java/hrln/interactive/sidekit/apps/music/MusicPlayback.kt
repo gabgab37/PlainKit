@@ -273,7 +273,7 @@ class MusicPlayback private constructor(private val context: Context) : MusicPla
         }
     }
 
-    private fun session(): MediaSession = session ?: MediaSession(context, "SideKit Music").also { s ->
+    private fun session(): MediaSession = session ?: MediaSession(context, "Plainkit Music").also { s ->
         s.setCallback(
             object : MediaSession.Callback() {
                 override fun onPlay() = play()

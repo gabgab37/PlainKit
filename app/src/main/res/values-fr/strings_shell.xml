@@ -2,6 +2,10 @@
 <!-- The launcher, app names, the Apps app, and shared media/integration messages. -->
 <resources>
     <!-- App names on the launcher and as app titles. Brand names stay as they are. -->
+    <string name="shell_app_sidemessage">Messages</string>
+    <string name="shell_app_sidenotes">Notes</string>
+    <string name="shell_app_sideticks">Rappels</string>
+    <string name="shell_app_sideweather">Météo</string>
     <string name="shell_app_phonebook">Répertoire</string>
     <string name="shell_app_photos">Photos</string>
     <string name="shell_app_translate">Traduction</string>
@@ -43,7 +47,7 @@
     <string name="apps_page">Page de l\'appli</string>
     <string name="apps_back">Retour</string>
     <string name="apps_open">Ouvrir</string>
-    <string name="apps_in_sideport">Dans Sideport</string>
+    <string name="apps_in_sideport">Dans Plainport</string>
     <string name="apps_in_sideport_note">Ne peut pas aussi aller sur l\'accueil</string>
     <string name="apps_add_to_home">Ajouter à l\'accueil</string>
     <string name="apps_remove_from_home">Retirer de l\'accueil</string>

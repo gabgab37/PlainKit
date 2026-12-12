@@ -104,7 +104,7 @@ class OutdoorStore<T>(
     }
 }
 
-const val OUTDOOR_AGENT = "Sidekit/1.0 (Android; hrln.interactive.sidekit)"
+const val OUTDOOR_AGENT = "Plainkit/1.0 (Android; io.github.gabgab37.plainkit)"
 
 suspend fun fetchJson(url: String): JSONObject = withContext(Dispatchers.IO) {
     val connection = URL(url).openConnection() as HttpURLConnection

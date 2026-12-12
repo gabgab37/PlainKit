@@ -2,6 +2,7 @@ package hrln.interactive.sidekit.apps.sideport.registry
 
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Build
 import hrln.interactive.sidekit.navigation.SubApp
 
 /**
@@ -20,10 +21,15 @@ object DumberApps {
         SubApp.Photos to Port("org.lineageos.glimpse", PortMode.Original)
     )
 
-    /** Dumber OS ships Key Navigator as a system app; its package was renamed in 0.18. */
-    private val markers = listOf("com.dumbermini.keynavigator", "eu.dumbdroid.bankidkeys")
+    /** System apps of Dumber OS; Key Navigator is missing from some builds, the updater is not. */
+    private val markers = listOf("eu.dumbdroid.updater", "com.dumbermini.keynavigator", "eu.dumbdroid.bankidkeys")
 
-    fun active(context: Context): Boolean = markers.any { context.packageManager.isInstalled(it) }
+    fun active(context: Context): Boolean =
+        Build.MANUFACTURER.equals("dumber", ignoreCase = true) || markers.any { context.packageManager.isInstalled(it) }
+
+    /** Packages already reachable through a Plainkit icon on this phone, so never listed twice. */
+    fun replacedPackages(context: Context): Set<String> =
+        if (active(context)) ports.values.mapTo(HashSet()) { it.packageName } else emptySet()
 
     /** The ported app to open for [app], added to Sideport on first use; null opens Sidekit's own. */
     fun replacement(context: Context, app: SubApp): PortedApp? {

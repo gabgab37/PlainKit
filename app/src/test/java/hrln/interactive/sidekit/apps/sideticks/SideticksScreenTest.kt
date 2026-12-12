@@ -48,7 +48,7 @@ class SideticksScreenTest {
                 vm::startAdding, vm::updateDraft, vm::confirmDraft,
                 onDelete = { vm.delete(listOf(it)) }, onUndo = vm::undoDelete)
         } }
-        compose.onNodeWithText("New Sidetick").performClick()
+        compose.onNodeWithText("New reminder").performClick()
         compose.onNode(hasSetTextAction()).performTextInput("Buy carrots")
         compose.onNodeWithText("Confirm").performClick()
         compose.runOnIdle { assertEquals("Buy carrots", saved.single().title) }

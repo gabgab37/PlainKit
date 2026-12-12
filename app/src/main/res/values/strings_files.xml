@@ -17,7 +17,7 @@
     <string name="files_permission">Files lists your photos, videos, music and downloads. Android asks once before an app can see them. Folders you add with Browse work without it.</string>
     <string name="files_needs_access">Needs access</string>
     <string name="files_folder">Folder</string>
-    <string name="files_on_sidephone">On Sidephone</string>
+    <string name="files_on_sidephone">On phone</string>
     <string name="files_free">%1$s free</string>
     <string name="files_add_folder">Add a folder</string>
     <string name="files_nothing_here">Nothing here</string>

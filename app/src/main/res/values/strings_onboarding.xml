@@ -13,8 +13,8 @@
     <string name="onboarding_show_all">Show all</string>
     <string name="onboarding_next">Next</string>
     <string name="onboarding_finish">Finish</string>
-    <!-- Step counter, e.g. "1 / 7 · SIDEPHONE SETUP". Sidephone is a brand. -->
-    <string name="onboarding_progress">%1$d / %2$d · SIDEPHONE SETUP</string>
+    <!-- Step counter, e.g. "1 / 7 · PLAINKIT SETUP". Sidephone is a brand. -->
+    <string name="onboarding_progress">%1$d / %2$d · PLAINKIT SETUP</string>
 
     <string name="onboarding_unavailable">This settings screen is unavailable on this device.</string>
     <string name="onboarding_cannot_open">Android could not open this setting. You can continue and change it in Settings.</string>
@@ -62,15 +62,15 @@
     <string name="onboarding_access_back_key">Keypad Back key</string>
     <string name="onboarding_access_back_key_reason">Needed for the top-left Back key. Enable Plainkit keypad in Accessibility. Holding Back still opens the dialer.</string>
     <string name="onboarding_access_sms_app">Default SMS app</string>
-    <string name="onboarding_access_sms_app_reason">Needed to receive and manage texts in Sidemessage. Choose this before granting SMS access.</string>
+    <string name="onboarding_access_sms_app_reason">Needed to receive and manage texts in Messages. Choose this before granting SMS access.</string>
     <string name="onboarding_access_sms">Text messages</string>
-    <string name="onboarding_access_sms_reason">Read, send and receive texts in Sidemessage.</string>
+    <string name="onboarding_access_sms_reason">Read, send and receive texts in Messages.</string>
     <string name="onboarding_access_contacts">Contacts &amp; calls</string>
     <string name="onboarding_access_contacts_reason">Show contact names and recent calls, and place calls from Phonebook.</string>
     <string name="onboarding_access_notifications">Notifications</string>
     <string name="onboarding_access_notifications_reason">Show message, timer and reminder alerts.</string>
     <string name="onboarding_access_alarms">Alarms &amp; reminders</string>
-    <string name="onboarding_access_alarms_reason">Allow Clock alarms and Sideticks reminders at the time you choose.</string>
+    <string name="onboarding_access_alarms_reason">Allow Clock alarms and Reminders at the time you choose.</string>
     <string name="onboarding_access_full_screen">Full-screen alarms</string>
     <string name="onboarding_access_full_screen_reason">Let a ringing alarm appear over the lock screen.</string>
     <string name="onboarding_access_camera">Camera</string>
@@ -95,10 +95,10 @@
     <string name="onboarding_access_system_reason">Allow brightness and other supported system controls.</string>
     <string name="onboarding_access_dnd">Do Not Disturb</string>
     <string name="onboarding_access_dnd_reason">Allow supported sound controls to change interruption settings.</string>
-    <string name="onboarding_access_sideport">Sideport accessibility</string>
-    <string name="onboarding_access_sideport_reason">Optional: lets Sideport read and control the screen of apps you project into Plainkit. Enable only if you want Sideport.</string>
-    <string name="onboarding_access_sideport_notifications">Sideport notifications</string>
-    <string name="onboarding_access_sideport_notifications_reason">Optional: lets Sideport read notifications and reply to supported chats.</string>
-    <string name="onboarding_access_install">Install Sideport apps</string>
+    <string name="onboarding_access_sideport">Plainport accessibility</string>
+    <string name="onboarding_access_sideport_reason">Optional: lets Plainport read and control the screen of apps you project into Plainkit. Enable only if you want Plainport.</string>
+    <string name="onboarding_access_sideport_notifications">Plainport notifications</string>
+    <string name="onboarding_access_sideport_notifications_reason">Optional: lets Plainport read notifications and reply to supported chats.</string>
+    <string name="onboarding_access_install">Install Plainport apps</string>
     <string name="onboarding_access_install_reason">Optional: allow installing APKs you choose. Android asks before each install.</string>
 </resources>

@@ -69,6 +69,9 @@ object SidephoneCanvas {
  * Overdraw: the activity drops its window background, so the canvas is the only full-screen
  * fill. The dark side bars are only painted when there are side bars.
  */
+/** Default interface size: the smallest, so the most fits on the Qin's small screen. */
+const val DEFAULT_UI_SCALE = 0.7f
+
 @Composable
 fun SidekitCanvas(
     modifier: Modifier = Modifier,
@@ -78,7 +81,7 @@ fun SidekitCanvas(
      * Interface size: below 1 the whole design shrinks and more fits on screen, above 1 it grows.
      * Text, spacing, corners and the action bar scale together, so proportions stay right.
      */
-    uiScale: Float = 1f,
+    uiScale: Float = DEFAULT_UI_SCALE,
     content: @Composable () -> Unit,
 ) {
     BoxWithConstraints(

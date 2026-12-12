@@ -46,6 +46,7 @@ fun NavGraphBuilder.settingsGraph(nav: NavHostController) {
             onSystem = { nav.navigate("${SubApp.Settings.route}/system") },
             onKeyboard = { nav.navigate(keyboardSettingsRoute()) },
             onArrange = { nav.navigate("${SubApp.Settings.route}/arrange") },
+            onDock = { nav.navigate("${SubApp.Settings.route}/dock") },
             onLanguage = { nav.navigate("${SubApp.Settings.route}/language") }
         )
     }
@@ -55,12 +56,13 @@ fun NavGraphBuilder.settingsGraph(nav: NavHostController) {
     composable("${SubApp.Settings.route}/system") { SystemSettingsScreen { nav.popBackStack() } }
     composable("${SubApp.Settings.route}/setup") { OnboardingScreen(onFinish = { nav.popBackStack() }, replay = true) }
     composable("${SubApp.Settings.route}/arrange") { ArrangeHomeScreen { nav.popBackStack() } }
+    composable("${SubApp.Settings.route}/dock") { DockScreen { nav.popBackStack() } }
     composable("${SubApp.Settings.route}/language") { LanguageScreen { nav.popBackStack() } }
     composable("${SubApp.Settings.route}/about") { AboutScreen { nav.popBackStack() } }
 }
 
 @Composable
-internal fun SettingsHome(onHome: () -> Unit, onAbout: () -> Unit, onSetup: () -> Unit = {}, onHiddenApps: () -> Unit = {}, onSystem: () -> Unit = {}, onKeyboard: () -> Unit = {}, onArrange: () -> Unit = {}, onLanguage: () -> Unit = {}) {
+internal fun SettingsHome(onHome: () -> Unit, onAbout: () -> Unit, onSetup: () -> Unit = {}, onHiddenApps: () -> Unit = {}, onSystem: () -> Unit = {}, onKeyboard: () -> Unit = {}, onArrange: () -> Unit = {}, onDock: () -> Unit = {}, onLanguage: () -> Unit = {}) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val prefs = remember { SidekitPreferences(context) }
@@ -80,6 +82,7 @@ internal fun SettingsHome(onHome: () -> Unit, onAbout: () -> Unit, onSetup: () -
     }
     val listLayout = remember(revision) { prefs.listLayout }
     val compactLayout = remember(revision) { prefs.compactLayout }
+    val sortAlphabetically = remember(revision) { prefs.sortAlphabetically }
     val uiScale = remember(revision) { prefs.uiScale }
     val themeMode = remember(revision) { prefs.themeMode }
     val list = rememberLazyListState()
@@ -90,6 +93,12 @@ internal fun SettingsHome(onHome: () -> Unit, onAbout: () -> Unit, onSetup: () -
             item {
                 SidekitItem(stringResource(R.string.settings_launcher_default), Modifier.height(CompactRowHeight).listFade(list, 0), secondary = stringResource(if (listLayout) R.string.settings_list else R.string.settings_grid), secondaryToEnd = true, onClick = {
                     prefs.listLayout = !prefs.listLayout
+                    revision++
+                })
+            }
+            item {
+                SidekitItem(stringResource(R.string.settings_sort_alphabetically), Modifier.height(CompactRowHeight).listFade(list, 1), secondary = stringResource(if (sortAlphabetically) R.string.settings_on else R.string.settings_off), secondaryToEnd = true, onClick = {
+                    prefs.sortAlphabetically = !prefs.sortAlphabetically
                     revision++
                 })
             }
@@ -111,6 +120,7 @@ internal fun SettingsHome(onHome: () -> Unit, onAbout: () -> Unit, onSetup: () -
             item { SidekitItem(stringResource(R.string.settings_home_app), Modifier.height(CompactRowHeight).listFade(list, 3), secondary = if (home) "Plainkit" else stringResource(R.string.settings_choose), secondaryToEnd = true, onClick = { open(Settings.ACTION_HOME_SETTINGS) }) }
             // Everything below opens another page: full-height rows with a link arrow.
             item { SidekitItem(stringResource(R.string.settings_arrange_apps), Modifier.listFade(list, 4), showLinkArrow = true, onClick = onArrange) }
+            item { SidekitItem(stringResource(R.string.settings_dock), showLinkArrow = true, onClick = onDock) }
             // Theme: System, Light, Dark (Material You) or the Qin's white and black shells.
             item {
                 SidekitItem(stringResource(R.string.settings_theme), Modifier.height(CompactRowHeight).listFade(list, 5), secondary = stringResource(themeLabels.getValue(themeMode)), secondaryToEnd = true, onClick = {

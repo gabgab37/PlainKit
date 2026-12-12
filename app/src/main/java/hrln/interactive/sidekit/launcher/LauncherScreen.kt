@@ -1,5 +1,6 @@
 package hrln.interactive.sidekit.launcher
 
+import hrln.interactive.sidekit.apps.sideport.registry.DumberApps
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
@@ -15,6 +16,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
@@ -155,14 +157,20 @@ fun LauncherRoute(
     val installed by remember { appsRepository.apps }.collectAsStateWithLifecycle(emptyList())
     // Installed native apps change while the launcher is alive, so refresh on every resume.
     val nativeApps = rememberNativeApps(refreshOnResume = true)
+    var sortAlphabetically by remember { mutableStateOf(prefs.sortAlphabetically) }
     androidx.lifecycle.compose.LifecycleResumeEffect(viewModel) {
         viewModel.loadPreferences(context)
+        sortAlphabetically = prefs.sortAlphabetically
         onPauseOrDispose {}
     }
     val state by viewModel.state.collectAsStateWithLifecycle()
     // Resolve the configured home order and dock into renderable entries.
     val subsById = remember(SubApp.entries) { SubApp.entries.associateBy { it.visibilityId() } }
-    val portedById = remember(ported) { ported.associateBy { it.visibilityId() } }
+    // On Dumber OS the system Clock, Messages and the rest open from Plainkit's own icons.
+    val portedById = remember(ported) {
+        val replaced = DumberApps.replacedPackages(context)
+        ported.filter { it.packageName !in replaced }.associateBy { it.visibilityId() }
+    }
     val nativeById = remember(nativeApps) { nativeApps.associateBy { it.visibilityId } }
     // Only installed apps already pinned in the home order are known; every installed app is not.
     val pinnedInstalled = remember(homeRevision, installed, ported, nativeApps) {
@@ -173,8 +181,12 @@ fun LauncherRoute(
             .filterValues { it.component.packageName !in shadowed }
     }
     val known = remember(subsById, portedById, nativeById, pinnedInstalled) { subsById.keys + portedById.keys + nativeById.keys + pinnedInstalled.keys }
-    val homeEntries = remember(homeRevision, known, subsById, portedById, pinnedInstalled, nativeById) {
-        toLauncherEntries(homePrefs.homeOrderFor(known), subsById, portedById, pinnedInstalled, nativeById)
+    val homeEntries = remember(homeRevision, known, subsById, portedById, pinnedInstalled, nativeById, sortAlphabetically) {
+        val entries = toLauncherEntries(homePrefs.homeOrderFor(known), subsById, portedById, pinnedInstalled, nativeById)
+        if (!sortAlphabetically) entries else {
+            val collator = java.text.Collator.getInstance().apply { strength = java.text.Collator.PRIMARY }
+            entries.sortedWith(compareBy(collator) { it.label(context) })
+        }
     }
     // The dock is the first four *shown* apps, as Arrange apps labels them: a hidden app gives
     // up its dock slot to the next app instead of leaving the dock one short.
@@ -257,17 +269,25 @@ fun LauncherScreen(
     // Same matcher as the Apps list, so a T9 query finds the same apps in both places.
     val visible = entries.filter { it.id !in hiddenApps && matchesApp(it.label(context), text) }
     BackHandler { clearSearch() }
+    val dockBar = dockActions(context, dock.ifEmpty { defaultDock() }, hiddenApps, onOpenApp, onOpenPorted, onOpenInstalled, onOpenNative, appsSource)
 
     SidekitScaffold(
         title = null,
         modifier = Modifier.onPreviewKeyEvent { event ->
             // Up on the first row steps into search, so the D-pad (or the QWERTY rocker) can reach it
             // without typing a letter first.
-            if (event.type == KeyEventType.KeyDown && !searching && text.isEmpty() && focusedRow == 0 &&
-                event.nativeKeyEvent.repeatCount == 0 && event.key == Key.DirectionUp
-            ) {
+            val browsing = event.type == KeyEventType.KeyDown && !searching && text.isEmpty()
+            if (browsing && focusedRow == 0 && event.nativeKeyEvent.repeatCount == 0 && event.key == Key.DirectionUp) {
                 startSearch()
                 true
+            } else if (browsing && focusedRow >= 0 && state.layout == LauncherLayout.List &&
+                (event.key == Key.DirectionLeft || event.key == Key.DirectionRight)
+            ) {
+                // In the list, left / right have nothing to do, so they step into the dock:
+                // right lands on its first icon, left on its last; there they move between icons.
+                val moved = chrome?.focusActionBar() == true
+                if (moved && event.key == Key.DirectionLeft) repeat(dockBar.size - 1) { focusManager.moveFocus(FocusDirection.Right) }
+                moved
             } else {
                 false
             }
@@ -322,7 +342,7 @@ fun LauncherScreen(
                 SideAction("search.query", text.ifEmpty { searchHint }, dense = true, onClick = { searchFocus.requestFocus() })
             )
         } else {
-            dockActions(context, dock.ifEmpty { defaultDock() }, hiddenApps, onOpenApp, onOpenPorted, onOpenInstalled, onOpenNative, appsSource)
+            dockBar
         },
         trailingAction = if (searching || text.isNotEmpty()) clear else null,
         // Keypad Options key: the long-press gesture, as a button.
@@ -373,7 +393,8 @@ private fun AppGrid(
     appsSource: AppsSource?,
     onFocusedRow: (Int) -> Unit
 ) {
-    val listState = rememberLazyListState()
+    // A new order (alphabetical on or off, a search) starts again from the top.
+    val listState = key(entries.map { it.id }) { rememberLazyListState() }
     val rows = remember(entries) { entries.chunked(GRID_COLUMNS) }
     SidekitList(padding, Modifier.testTag(LauncherTags.GRID), state = listState) {
         itemsIndexed(rows, key = { _, row -> row.joinToString { it.id } }) { index, row ->
@@ -403,7 +424,8 @@ private fun AppList(
     onOpenNative: (NativeApp) -> Unit,
     onFocusedRow: (Int) -> Unit
 ) {
-    val listState = rememberLazyListState()
+    // A new order (alphabetical on or off, a search) starts again from the top.
+    val listState = key(entries.map { it.id }) { rememberLazyListState() }
     val context = LocalContext.current
     SidekitList(padding, Modifier.testTag(LauncherTags.LIST), state = listState) {
         itemsIndexed(entries, key = { _, entry -> entry.id }) { index, entry ->

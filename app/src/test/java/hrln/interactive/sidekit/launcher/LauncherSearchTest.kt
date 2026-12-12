@@ -80,7 +80,7 @@ class LauncherSearchTest {
     }
 
     private fun focusFirstTile() {
-        tile("Sidenotes").requestFocus()
+        tile("Notes").requestFocus()
         compose.waitForIdle()
     }
 
@@ -89,7 +89,7 @@ class LauncherSearchTest {
         compose.onNodeWithText("Matrix").assertIsDisplayed()
         compose.onNode(hasText("Maps") and hasAnyAncestor(hasTestTag(LauncherTags.LIST))).assertDoesNotExist()
         compose.onNodeWithText("Masked").assertDoesNotExist()
-        compose.onNodeWithContentDescription("Sidenotes").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Notes").assertDoesNotExist()
         compose.mainClock.advanceTimeBy(1000)
         val clear = compose.onNodeWithContentDescription("Clear app search")
         clear.assertIsDisplayed()
@@ -98,7 +98,7 @@ class LauncherSearchTest {
         compose.onRoot().captureRoboImage("screenshots/onboarding/$name.png")
         clear.performClick()
         compose.mainClock.advanceTimeBy(1000)
-        compose.onNodeWithContentDescription("Sidenotes").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Notes").assertIsDisplayed()
         compose.onNodeWithContentDescription("Clear app search").assertDoesNotExist()
         compose.onNodeWithTag(LauncherTags.SEARCH).assertTextEquals("")
     }
@@ -119,12 +119,12 @@ class LauncherSearchTest {
 
     @Test fun `grid empty results retain clear and hidden apps stay absent after clearing`() {
         launch(KeypadModule.Qwerty, LauncherLayout.Grid)
-        compose.onAllNodesWithContentDescription("Sidemessage").assertCountEquals(0)
+        compose.onAllNodesWithContentDescription("Messages").assertCountEquals(0)
         key(KeyEvent.KEYCODE_Z)
         compose.onNodeWithText("No matching apps").assertIsDisplayed()
         compose.onNodeWithContentDescription("Clear app search").assertIsDisplayed().performClick()
         compose.onNodeWithTag(LauncherTags.GRID).assertExists()
-        compose.onAllNodesWithContentDescription("Sidemessage").assertCountEquals(0)
+        compose.onAllNodesWithContentDescription("Messages").assertCountEquals(0)
     }
 
     @Test fun `grid search includes visible built-in and ported apps`() {
@@ -141,7 +141,7 @@ class LauncherSearchTest {
     @Test fun `QWERTY cross letters still start search from home`() {
         launch(KeypadModule.Qwerty, LauncherLayout.Grid)
         focusFirstTile()
-        tile("Sidenotes").assertIsFocused()
+        tile("Notes").assertIsFocused()
         // J is part of the navigation cross, but home has a type-to-search field, so it types
         // (the T9 engine capitalises the first letter of a session, as it does for every key).
         key(KeyEvent.KEYCODE_J)
@@ -152,7 +152,7 @@ class LauncherSearchTest {
     @Test fun `keypad Up on the first row starts search`() {
         launch(KeypadModule.Qwerty, LauncherLayout.Grid)
         focusFirstTile()
-        tile("Sidenotes").assertIsFocused()
+        tile("Notes").assertIsFocused()
         // On the first row there is nowhere to go up, so Up (the QWERTY rocker) opens the query field.
         key(KeyEvent.KEYCODE_DPAD_UP)
         compose.onNodeWithContentDescription("Clear app search").assertIsDisplayed()
@@ -166,10 +166,10 @@ class LauncherSearchTest {
     @Test fun `keypad Up from the dock enters the grid`() {
         launch(KeypadModule.Qwerty, LauncherLayout.Grid)
         // Reached by touch, so there is no tile to go back to: Up still leaves the dock.
-        dockButton("Sidenotes").requestFocus()
+        dockButton("Notes").requestFocus()
         compose.waitForIdle()
         key(KeyEvent.KEYCODE_DPAD_UP)
-        dockButton("Sidenotes").assertIsNotFocused()
+        dockButton("Notes").assertIsNotFocused()
         compose.onNode(isFocused() and hasAnyAncestor(hasTestTag(LauncherTags.GRID))).assertExists()
     }
 
@@ -202,7 +202,7 @@ class LauncherSearchTest {
         assertTrue(clearBounds.left >= closeBounds.right)
         clear.performClick()
         compose.onNodeWithContentDescription("Close options").assertDoesNotExist()
-        compose.onNodeWithContentDescription("Sidenotes").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Notes").assertIsDisplayed()
     }
 
     @Test fun `visibility choices persist and can be restored`() {
@@ -210,8 +210,8 @@ class LauncherSearchTest {
         val prefs = SidekitPreferences(context)
         prefs.hiddenApps = emptySet()
         compose.setContent { SidekitTheme { SidekitCanvas { HiddenAppsScreen {} } } }
-        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Sidemessage"))
-        compose.onNodeWithText("Sidemessage").performClick()
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Messages"))
+        compose.onNodeWithText("Messages").performClick()
         assertTrue(SubApp.Sidemessage.visibilityId() in SidekitPreferences(context).hiddenApps)
         compose.onNodeWithText("Hidden").assertExists()
         compose.mainClock.advanceTimeBy(1000)

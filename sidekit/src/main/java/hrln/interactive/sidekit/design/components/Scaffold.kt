@@ -14,7 +14,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
@@ -101,6 +106,15 @@ fun SidekitScaffold(
     val inspection = LocalInspectionMode.current
     val entrance = remember { BodyEntrance(arrived = inspection) }
     LaunchedEffect(entrance) { entrance.play() }
+
+    // Keypad first: a screen opens with its first item selected, unless something took focus.
+    // Requests are ignored in touch mode, so touch never shows the ring.
+    val bodyFocus = remember { FocusRequester() }
+    var bodyHasFocus by remember { mutableStateOf(false) }
+    if (!inspection) LaunchedEffect(bodyFocus) {
+        repeat(2) { withFrameNanos {} }
+        if (!bodyHasFocus) runCatching { bodyFocus.requestFocus() }
+    }
     val rise = BodyEntrance.RISE_DP.dp
 
     Box(modifier.fillMaxSize().imePadding()) {
@@ -134,8 +148,17 @@ fun SidekitScaffold(
                         .focusProperties { onEnter = { if (requestedFocusDirection != FocusDirection.Enter) cancelFocusChange() } }
                         .focusGroup(),
                 ) { Box(Modifier.focusRequester(focusParking).focusable().clearAndSetSemantics {}) }
-                CompositionLocalProvider(LocalBodyEntrance provides entrance) {
-                    content(PaddingValues(bottom = bottom))
+                // Back would otherwise "exit" this group and park focus on it instead of going back.
+                Box(
+                    Modifier.fillMaxSize()
+                        .focusRequester(bodyFocus)
+                        .onFocusChanged { bodyHasFocus = it.hasFocus }
+                        .focusProperties { onExit = { if (requestedFocusDirection == FocusDirection.Exit) cancelFocusChange() } }
+                        .focusGroup(),
+                ) {
+                    CompositionLocalProvider(LocalBodyEntrance provides entrance) {
+                        content(PaddingValues(bottom = bottom))
+                    }
                 }
             }
         }

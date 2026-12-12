@@ -13,7 +13,7 @@
     <string name="onboarding_show_all">Mostrar todo</string>
     <string name="onboarding_next">Siguiente</string>
     <string name="onboarding_finish">Terminar</string>
-    <string name="onboarding_progress">%1$d / %2$d · CONFIGURAR SIDEPHONE</string>
+    <string name="onboarding_progress">%1$d / %2$d · CONFIGURAR PLAINKIT</string>
 
     <string name="onboarding_unavailable">Esta pantalla de ajustes no está disponible en este dispositivo.</string>
     <string name="onboarding_cannot_open">Android no pudo abrir este ajuste. Puedes continuar y cambiarlo en Ajustes.</string>
@@ -57,15 +57,15 @@
     <string name="onboarding_access_back_key">Tecla Atrás</string>
     <string name="onboarding_access_back_key_reason">Necesario para la tecla Atrás de arriba a la izquierda. Activa el teclado de Plainkit en Accesibilidad. Mantener Atrás sigue abriendo el teléfono.</string>
     <string name="onboarding_access_sms_app">App de SMS predeterminada</string>
-    <string name="onboarding_access_sms_app_reason">Necesario para recibir y gestionar SMS en Sidemessage. Elígelo antes de dar acceso a los SMS.</string>
+    <string name="onboarding_access_sms_app_reason">Necesario para recibir y gestionar SMS en Mensajes. Elígelo antes de dar acceso a los SMS.</string>
     <string name="onboarding_access_sms">Mensajes de texto</string>
-    <string name="onboarding_access_sms_reason">Lee, envía y recibe SMS en Sidemessage.</string>
+    <string name="onboarding_access_sms_reason">Lee, envía y recibe SMS en Mensajes.</string>
     <string name="onboarding_access_contacts">Contactos y llamadas</string>
     <string name="onboarding_access_contacts_reason">Muestra nombres de contactos y llamadas recientes, y llama desde la Agenda.</string>
     <string name="onboarding_access_notifications">Notificaciones</string>
     <string name="onboarding_access_notifications_reason">Muestra avisos de mensajes, temporizadores y recordatorios.</string>
     <string name="onboarding_access_alarms">Alarmas y recordatorios</string>
-    <string name="onboarding_access_alarms_reason">Permite alarmas del Reloj y recordatorios de Sideticks a la hora que elijas.</string>
+    <string name="onboarding_access_alarms_reason">Permite alarmas del Reloj y recordatorios a la hora que elijas.</string>
     <string name="onboarding_access_full_screen">Alarmas a pantalla completa</string>
     <string name="onboarding_access_full_screen_reason">Una alarma que suena aparece sobre la pantalla de bloqueo.</string>
     <string name="onboarding_access_camera">Cámara</string>
@@ -90,10 +90,10 @@
     <string name="onboarding_access_system_reason">Permite el brillo y otros controles del sistema compatibles.</string>
     <string name="onboarding_access_dnd">No molestar</string>
     <string name="onboarding_access_dnd_reason">Permite que los controles de sonido cambien las interrupciones.</string>
-    <string name="onboarding_access_sideport">Accesibilidad de Sideport</string>
-    <string name="onboarding_access_sideport_reason">Opcional: permite a Sideport leer y controlar la pantalla de las apps que proyectas en Plainkit. Actívalo solo si quieres usar Sideport.</string>
-    <string name="onboarding_access_sideport_notifications">Notificaciones de Sideport</string>
-    <string name="onboarding_access_sideport_notifications_reason">Opcional: permite a Sideport leer notificaciones y responder a chats compatibles.</string>
-    <string name="onboarding_access_install">Instalar apps de Sideport</string>
+    <string name="onboarding_access_sideport">Accesibilidad de Plainport</string>
+    <string name="onboarding_access_sideport_reason">Opcional: permite a Plainport leer y controlar la pantalla de las apps que proyectas en Plainkit. Actívalo solo si quieres usar Plainport.</string>
+    <string name="onboarding_access_sideport_notifications">Notificaciones de Plainport</string>
+    <string name="onboarding_access_sideport_notifications_reason">Opcional: permite a Plainport leer notificaciones y responder a chats compatibles.</string>
+    <string name="onboarding_access_install">Instalar apps de Plainport</string>
     <string name="onboarding_access_install_reason">Opcional: permite instalar los APK que elijas. Android pregunta antes de cada instalación.</string>
 </resources>

@@ -85,8 +85,8 @@ class OnboardingTest {
     @Test fun `hide apps step offers Show all once something is hidden`() {
         launch(3)
         compose.onNodeWithText("Show all").assertDoesNotExist()
-        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Sidemessage"))
-        compose.onNodeWithText("Sidemessage").performClick()
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Messages"))
+        compose.onNodeWithText("Messages").performClick()
         assertTrue(prefs.hiddenApps.isNotEmpty())
         compose.mainClock.advanceTimeBy(1000)
         compose.onNodeWithText("Show all").performClick()

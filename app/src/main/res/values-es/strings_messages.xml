@@ -7,7 +7,7 @@
     <string name="messages_make_default">Predeterminar</string>
     <string name="messages_allow_contacts">Permitir contactos</string>
     <string name="messages_info_permission">Permite el acceso a los SMS para leer conversaciones. Para recibir SMS aquí, elige Predeterminar en Opciones.</string>
-    <string name="messages_info_not_default">Sidemessage no es tu app de SMS predeterminada, así que los SMS nuevos llegan primero a tu otra app y no se pueden marcar como leídos aquí. Leer y enviar siguen funcionando.</string>
+    <string name="messages_info_not_default">Mensajes no es tu app de SMS predeterminada, así que los SMS nuevos llegan primero a tu otra app y no se pueden marcar como leídos aquí. Leer y enviar siguen funcionando.</string>
     <string name="messages_info_contacts">Permite los contactos en Opciones para ver nombres junto a tus SMS.</string>
     <string name="messages_empty">Aún no hay conversaciones</string>
     <string name="messages_back">Atrás</string>

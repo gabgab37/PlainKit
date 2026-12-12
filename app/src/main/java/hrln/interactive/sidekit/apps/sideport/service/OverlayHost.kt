@@ -168,7 +168,7 @@ class OverlayHost(private val context: Context, private val controller: Projecti
             gravity = Gravity.TOP or Gravity.START
             layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
             fitInsetsTypes = 0
-            title = "Sideport projection"
+            title = "Plainport projection"
         }
         windowManager.addView(host, params)
         full = host
@@ -191,7 +191,7 @@ class OverlayHost(private val context: Context, private val controller: Projecti
             gravity = Gravity.BOTTOM or Gravity.END
             x = PILL_MARGIN_PX
             y = PILL_MARGIN_PX
-            title = "Sideport pill"
+            title = "Plainport pill"
         }
         windowManager.addView(compose, params)
         pill = compose

@@ -64,6 +64,13 @@ class SidekitPreferences(context: Context) {
             prefs.edit().putBoolean("list_layout", value).apply()
         }
 
+    /** Home apps listed A to Z instead of in the arranged order (the dock keeps its order). */
+    var sortAlphabetically: Boolean
+        get() = prefs.getBoolean("sort_alphabetically", false)
+        set(value) {
+            prefs.edit().putBoolean("sort_alphabetically", value).apply()
+        }
+
     /** Shorter header and action bar; see `SidekitSpacing.Compact` in the design module. */
     var compactLayout: Boolean
         get() = prefs.getBoolean("compact_layout", false)
@@ -79,7 +86,7 @@ class SidekitPreferences(context: Context) {
 
     /** Interface size; see `UI_SCALES` in the SDK. */
     var uiScale: Float
-        get() = prefs.getFloat("ui_scale", 1f)
+        get() = prefs.getFloat("ui_scale", hrln.interactive.sidekit.design.canvas.DEFAULT_UI_SCALE)
         set(value) {
             prefs.edit().putFloat("ui_scale", value).apply()
         }

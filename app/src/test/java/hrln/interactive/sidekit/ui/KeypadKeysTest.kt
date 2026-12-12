@@ -54,7 +54,7 @@ class KeypadKeysTest {
         compose.waitForIdle()
 
         // The dock is the launcher's action bar; the app tile shares the label, so take the last.
-        compose.onAllNodes(hasContentDescription("Sidemessage")).onLast().assertIsFocused()
+        compose.onAllNodes(hasContentDescription("Messages")).onLast().assertIsFocused()
         compose.onNodeWithContentDescription("Close options").assertDoesNotExist()
     }
 
@@ -73,7 +73,7 @@ class KeypadKeysTest {
         compose.onNodeWithContentDescription("Switch grid or list").performClick()
         compose.onNodeWithContentDescription("Close options").assertDoesNotExist()
         // The launcher switched to its list layout.
-        compose.onNodeWithText("Sidemessage").assertIsDisplayed()
+        compose.onNodeWithText("Messages").assertIsDisplayed()
     }
 
     @Test fun optionsKeyAgainClosesTheBar() {

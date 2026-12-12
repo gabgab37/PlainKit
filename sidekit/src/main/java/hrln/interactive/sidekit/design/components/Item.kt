@@ -13,6 +13,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.drawWithContent
+import hrln.interactive.sidekit.design.theme.drawFocusRing
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -207,14 +213,25 @@ fun SidekitCard(
     onClick: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
+    val fieldFocused = remember { mutableStateOf(false) }
     Box(
         modifier = modifier
             .clip(SidekitTheme.shapes.item)
             .background(color)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .drawWithContent {
+                drawContent()
+                if (fieldFocused.value) drawFocusRing(1f)
+            }
             .padding(SidekitTheme.spacing.itemPadding),
         content = {
-            CompositionLocalProvider(LocalSidekitContentColor provides SidekitTheme.colors.contentColorFor(color)) { content() }
+            CompositionLocalProvider(
+                LocalSidekitContentColor provides SidekitTheme.colors.contentColorFor(color),
+                LocalFieldFocus provides fieldFocused,
+            ) { content() }
         }
     )
 }
+
+/** Set by a text field inside a [SidekitCard], so the card draws the focus ring around both. */
+internal val LocalFieldFocus = compositionLocalOf<MutableState<Boolean>?> { null }

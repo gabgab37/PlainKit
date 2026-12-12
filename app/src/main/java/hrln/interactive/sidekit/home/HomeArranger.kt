@@ -14,9 +14,9 @@ import hrln.interactive.sidekit.navigation.SubApp
  * [selected] are Compose state so the arrange UI re-renders as the user edits.
  *
  * Reordering is a selection mode: pressing Confirm on a focused app selects it ([selected]), then
- * Up/Down moves it through the order (or each row's arrows move that app directly). The dock is
- * never edited by hand — it is derived as the first [HomePreferences.DOCK_MAX] apps of [order],
- * so moving an app into/out of the top four automatically pins/unpins it.
+ * Up/Down moves it through the order (or each row's arrows move that app directly). Unless apps were
+ * chosen for the dock in Settings, the dock is the first [HomePreferences.DOCK_MAX] apps of [order],
+ * so moving an app into/out of the top four pins/unpins it.
  */
 class HomeArranger(private val home: HomePreferences, known: Iterable<String>) {
 
@@ -42,10 +42,12 @@ class HomeArranger(private val home: HomePreferences, known: Iterable<String>) {
     var selected by mutableStateOf<String?>(null)
         private set
 
-    /** The dock: the first [HomePreferences.DOCK_MAX] apps of [order]. */
-    val dock: List<String> get() = order.take(HomePreferences.DOCK_MAX)
+    private val chosenDock = home.chosenDock
 
-    fun isInDock(id: String): Boolean = order.indexOf(id) in 0 until HomePreferences.DOCK_MAX
+    /** The dock: the apps chosen for it in Settings, or else the first [HomePreferences.DOCK_MAX] of [order]. */
+    val dock: List<String> get() = chosenDock?.filter { it in order } ?: order.take(HomePreferences.DOCK_MAX)
+
+    fun isInDock(id: String): Boolean = id in dock
 
     fun isSelected(id: String): Boolean = selected == id
 

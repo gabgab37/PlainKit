@@ -157,7 +157,7 @@ internal fun SideportHomeScreen(onHome: () -> Unit, onAdd: () -> Unit, onHub: (S
         listOf(SideAction.back("home", stringResource(R.string.sideport_home), onHome), SideAction.forward("add", stringResource(R.string.sideport_add_app), onAdd)),
         if (message == null && install is InstallStatus.Installed) NoticeKind.Success else NoticeKind.Other
     )
-    SidekitScaffold("Sideport", actions = actions) { padding ->
+    SidekitScaffold(stringResource(R.string.shell_app_sideport), actions = actions) { padding ->
         SidekitList(padding, state = list) {
             var index = 0
             progress?.let { text ->
@@ -274,7 +274,7 @@ internal fun SideportAddScreen(onDone: () -> Unit) {
         message,
         { message = null },
         listOf(
-            SideAction.back("back", "Sideport", onDone),
+            SideAction.back("back", stringResource(R.string.shell_app_sideport), onDone),
             SideAction("install", stringResource(R.string.sideport_install_apk), SidekitIcon.Add, tone = ActionTone.Secondary) { installApk() }
         )
     )
@@ -315,8 +315,8 @@ internal data class SideportHubUiState(
 
 /**
  * A ported app's home in Sidekit: what the app is, how it opens, its chats and media, and what can
- * be done with it. Remove and Uninstall live in the body rather than in Options, so they are
- * findable without the keypad; Options keeps only the system app page.
+ * be done with it. Remove is a row in the body, so it is one press away from the long-press menu;
+ * Options keeps Uninstall.
  */
 @Composable
 internal fun SideportHubScreen(pkg: String, onBack: () -> Unit, onChat: (String) -> Unit, onPlayer: () -> Unit) {
@@ -325,7 +325,7 @@ internal fun SideportHubScreen(pkg: String, onBack: () -> Unit, onChat: (String)
     val apps by ported.apps.collectAsStateWithLifecycle()
     val app = apps.firstOrNull { it.packageName == pkg }
     if (app == null) {
-        SidekitScaffold("Sideport", actions = listOf(SideAction.back("back", stringResource(R.string.sideport_back), onBack))) { padding ->
+        SidekitScaffold(stringResource(R.string.shell_app_sideport), actions = listOf(SideAction.back("back", stringResource(R.string.sideport_back), onBack))) { padding ->
             SidekitList(padding) { item { SidekitItem(stringResource(R.string.sideport_app_removed)) } }
         }
         return
@@ -416,11 +416,10 @@ internal fun SideportHubContent(
         SideAction.square("back", SidekitIcon.ArrowLeftAlt, stringResource(R.string.sideport_back), onBack, tone = ActionTone.Muted, motion = ActionMotion.Back),
         SideAction.forward("open", stringResource(R.string.sideport_open), onOpen)
     )
-    // Navigation belongs in the list; Options holds only the destructive actions.
+    // Remove is a row in the list, so the long-press menu offers it; Options keeps only Uninstall.
     val removeLabel = stringResource(R.string.sideport_remove_from)
     val uninstallLabel = stringResource(R.string.sideport_uninstall_app)
     val options = buildList {
-        add(SideAction("remove", removeLabel, SidekitIcon.DeleteForever, tone = ActionTone.Destructive) { onAsk(HubRemoval.Remove) })
         if (state.version != null) add(SideAction("uninstall", uninstallLabel, SidekitIcon.DeleteForever, tone = ActionTone.Destructive) { onAsk(HubRemoval.Uninstall) })
     }
     val bar = if (state.confirming != null) actions else withNotice(state.message, onDismissMessage, actions)
@@ -439,7 +438,7 @@ internal fun SideportHubContent(
                     SidekitItem(
                         stringResource(R.string.sideport_open_as),
                         Modifier.height(CompactRowHeight).listFade(list, mode),
-                        secondary = if (app.mode == PortMode.Projected) "Sideport" else stringResource(R.string.sideport_original),
+                        secondary = if (app.mode == PortMode.Projected) stringResource(R.string.shell_app_sideport) else stringResource(R.string.sideport_original),
                         onClick = onMode
                     )
                 }
@@ -456,6 +455,10 @@ internal fun SideportHubContent(
                         )
                     }
                 }
+            }
+            val remove = index++
+            item(key = "remove") {
+                SidekitItem(removeLabel, Modifier.height(CompactRowHeight).listFade(list, remove), colour = ItemColour.Destructive, onClick = { onAsk(HubRemoval.Remove) })
             }
             if (state.mediaTitle != null) {
                 val mediaRow = index++

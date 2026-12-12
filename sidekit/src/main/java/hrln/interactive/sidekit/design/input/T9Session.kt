@@ -45,6 +45,7 @@ internal class T9Session(
     private var tickJob: Job? = null
     private var acceptedOk = false
     private var downCode = -1
+    private var backDeletes = false
 
     fun onKeyEvent(event: KeyEvent): Boolean {
         val down = event.action == KeyEvent.ACTION_DOWN
@@ -58,8 +59,22 @@ internal class T9Session(
                 if (down) engine.finish(buffer)
                 return false
             }
+            KeyEvent.KEYCODE_BACK -> {
+                // Keypads without a Delete key (Qin F21 Pro): Back deletes while there is text
+                // before the cursor, and repeats while held; only an empty field goes back.
+                if (down && event.repeatCount == 0) {
+                    backDeletes = engine.composing || buffer.selectionEnd > buffer.selectionStart || buffer.selectionStart > 0
+                }
+                if (!backDeletes) {
+                    if (down) engine.finish(buffer)
+                    return false
+                }
+                if (down) engine.key(T9Key.Delete, buffer, event.eventTime)
+                if (!down) backDeletes = false
+                return true
+            }
             KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_MOVE_HOME,
-            KeyEvent.KEYCODE_MOVE_END, KeyEvent.KEYCODE_BACK,
+            KeyEvent.KEYCODE_MOVE_END,
             -> {
                 // Settle the word, then let the field move the cursor / the screen go back.
                 if (down) engine.finish(buffer)

@@ -56,7 +56,7 @@ object FilesSampleData {
         FileLocation("Documents", "8 files"),
         FileLocation("Downloads", "24 files"),
         FileLocation("Photos", "56 files"),
-        FileLocation("On Sidephone", "2.4 GB")
+        FileLocation("On phone", "2.4 GB")
     )
 }
 

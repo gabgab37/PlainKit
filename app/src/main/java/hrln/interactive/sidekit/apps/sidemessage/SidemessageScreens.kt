@@ -94,7 +94,7 @@ fun SidemessageInboxScreen(
         else -> listOf(SideAction.forward("new", stringResource(R.string.messages_new_message), onNewMessage))
     }
     SidekitScaffold(
-        title = "Sidemessage",
+        title = stringResource(R.string.shell_app_sidemessage),
         actions = actions,
         options = listOfNotNull(
             if (offerDefault) SideAction("default", stringResource(R.string.messages_make_default), onClick = onMakeDefault) else null,

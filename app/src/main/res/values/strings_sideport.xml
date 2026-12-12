@@ -2,8 +2,8 @@
 <!-- Sideport: Android apps redrawn as Sidekit apps. Sideport and Sidekit are product names. -->
 <resources>
     <!-- %1$s is an app's name. Quote the translated sideport_service_label. -->
-    <string name="sideport_needs_service">Turn on \"Sideport projection\" in Accessibility, then open %1$s again.</string>
-    <string name="sideport_not_installed">%1$s isn\'t installed any more. Hold it in Sideport and choose Remove from Sideport.</string>
+    <string name="sideport_needs_service">Turn on \"Plainport projection\" in Accessibility, then open %1$s again.</string>
+    <string name="sideport_not_installed">%1$s isn\'t installed any more. Hold it in Plainport and choose Remove from Plainport.</string>
     <string name="sideport_home">Home</string>
     <string name="sideport_add_app">Add app</string>
     <string name="sideport_intro">Add an Android app and it opens here as a Plainkit app: its screens redrawn with Plainkit\'s lists and action bar, its chats and music right in Plainkit.</string>
@@ -30,7 +30,7 @@
     <string name="sideport_now_playing">Now playing</string>
     <string name="sideport_keep">Keep %1$s</string>
     <string name="sideport_open">Open</string>
-    <string name="sideport_remove_from">Remove from Sideport</string>
+    <string name="sideport_remove_from">Remove from Plainport</string>
     <string name="sideport_uninstall_app">Uninstall app</string>
     <string name="sideport_app_info">App info</string>
     <string name="sideport_open_as">Open as</string>

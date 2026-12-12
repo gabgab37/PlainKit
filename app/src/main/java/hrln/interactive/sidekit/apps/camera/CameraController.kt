@@ -201,7 +201,7 @@ class CameraController(private val context: Context) {
 
     private fun savePhoto(bytes: ByteArray) {
         val values = ContentValues().apply {
-            put(MediaStore.Images.Media.DISPLAY_NAME, "SideKit-${System.currentTimeMillis()}.jpg")
+            put(MediaStore.Images.Media.DISPLAY_NAME, "Plainkit-${System.currentTimeMillis()}.jpg")
             put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
             put(MediaStore.Images.Media.RELATIVE_PATH, "DCIM/Camera")
             put(MediaStore.Images.Media.IS_PENDING, 1)
@@ -232,9 +232,9 @@ class CameraController(private val context: Context) {
         val camera = device ?: return
         val view = texture ?: return
         val values = ContentValues().apply {
-            put(MediaStore.Video.Media.DISPLAY_NAME, "SideKit-${System.currentTimeMillis()}.mp4")
+            put(MediaStore.Video.Media.DISPLAY_NAME, "Plainkit-${System.currentTimeMillis()}.mp4")
             put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
-            put(MediaStore.Video.Media.RELATIVE_PATH, "Movies/SideKit")
+            put(MediaStore.Video.Media.RELATIVE_PATH, "Movies/Plainkit")
             put(MediaStore.Video.Media.IS_PENDING, 1)
         }
         val uri = context.contentResolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values) ?: return fail(R.string.camera_error_create_video)

@@ -15,6 +15,7 @@
     <string name="settings_theme_dark">Dunkel</string>
     <string name="settings_theme_qin_white">Qin Weiß</string>
     <string name="settings_theme_qin_black">Qin Schwarz</string>
+    <string name="settings_sort_alphabetically">Alphabetisch sortieren</string>
     <string name="settings_on">An</string>
     <string name="settings_off">Aus</string>
     <string name="settings_home_app">Start-App</string>
@@ -95,5 +96,9 @@
     <!-- Keypad accessibility service (English in values/strings.xml). -->
     <string name="keypad_service_label">Plainkit-Tastenfeld</string>
     <string name="keypad_service_summary">Macht die Taste oben links zur Zurück-Taste (gedrückt halten für Telefon)</string>
-    <string name="keypad_service_description">Macht die Taste oben links auf dem Sidephone-Tastenfeld in jeder App zur Zurück-Taste. Gedrückt halten öffnet die Telefon-App. Plainkit beobachtet nur diese eine Taste; es liest weder den Bildschirm noch das, was du tippst.</string>
+    <string name="keypad_service_description">Macht die Taste oben links auf dem Tastenfeld in jeder App zur Zurück-Taste. Gedrückt halten öffnet die Telefon-App. Plainkit beobachtet nur diese eine Taste; es liest weder den Bildschirm noch das, was du tippst.</string>
+    <string name="settings_dock">Dock</string>
+    <string name="settings_dock_intro">Wähle bis zu vier Apps für die Leiste unten auf dem Startbildschirm. OK fügt eine App hinzu oder entfernt sie.</string>
+    <string name="settings_dock_place">Platz %1$d</string>
+    <string name="settings_dock_full">Das Dock fasst vier Apps. Entferne zuerst eine.</string>
 </resources>

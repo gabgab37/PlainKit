@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Sideport: Android apps redrawn as Sidekit apps. Sideport and Sidekit are product names. -->
 <resources>
-    <string name="sideport_service_label">Projection Sideport</string>
-    <string name="sideport_service_summary">Affiche les apps ajoutées à Sideport avec le design de Plainkit</string>
-    <string name="sideport_service_description">Sideport ouvre les apps Android que vous lui ajoutez comme des apps Plainkit. Quand l’une de ces apps est ouverte, Sideport lit ce qui s’affiche à l’écran, le redessine avec les listes et la barre d’actions de Plainkit, et appuie sur les boutons de l’app et saisit du texte dans ses champs à votre place. Il ne lit rien quand aucune app Sideport n’est ouverte, et rien ne quitte le téléphone.</string>
-    <string name="sideport_bridge_label">Discussions et médias Sideport</string>
-    <string name="sideport_needs_service">Activez « Projection Sideport » dans Accessibilité, puis rouvrez %1$s.</string>
-    <string name="sideport_not_installed">%1$s n’est plus installée. Maintenez-la dans Sideport et choisissez Retirer de Sideport.</string>
+    <string name="sideport_service_label">Projection Plainport</string>
+    <string name="sideport_service_summary">Affiche les apps ajoutées à Plainport avec le design de Plainkit</string>
+    <string name="sideport_service_description">Plainport ouvre les apps Android que vous lui ajoutez comme des apps Plainkit. Quand l’une de ces apps est ouverte, Plainport lit ce qui s’affiche à l’écran, le redessine avec les listes et la barre d’actions de Plainkit, et appuie sur les boutons de l’app et saisit du texte dans ses champs à votre place. Il ne lit rien quand aucune app Plainport n’est ouverte, et rien ne quitte le téléphone.</string>
+    <string name="sideport_bridge_label">Discussions et médias Plainport</string>
+    <string name="sideport_needs_service">Activez « Projection Plainport » dans Accessibilité, puis rouvrez %1$s.</string>
+    <string name="sideport_not_installed">%1$s n’est plus installée. Maintenez-la dans Plainport et choisissez Retirer de Plainport.</string>
     <string name="sideport_home">Accueil</string>
     <string name="sideport_add_app">Ajouter une app</string>
     <string name="sideport_intro">Ajoutez une app Android et elle s’ouvre ici comme une app Plainkit : ses écrans redessinés avec les listes et la barre d’actions de Plainkit, ses discussions et sa musique directement dans Plainkit.</string>
@@ -31,7 +31,7 @@
     <string name="sideport_now_playing">En cours de lecture</string>
     <string name="sideport_keep">Garder %1$s</string>
     <string name="sideport_open">Ouvrir</string>
-    <string name="sideport_remove_from">Retirer de Sideport</string>
+    <string name="sideport_remove_from">Retirer de Plainport</string>
     <string name="sideport_uninstall_app">Désinstaller l’app</string>
     <string name="sideport_app_info">Infos sur l’app</string>
     <string name="sideport_open_as">Ouvrir en</string>

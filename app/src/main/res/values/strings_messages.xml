@@ -9,7 +9,7 @@
     <string name="messages_make_default">Make default</string>
     <string name="messages_allow_contacts">Allow contacts</string>
     <string name="messages_info_permission">Allow text access to read conversations. To receive texts here, choose Make default in Options.</string>
-    <string name="messages_info_not_default">Sidemessage isn\'t your default SMS app, so new texts go to your other app first and can\'t be marked read here. Reading and sending still work.</string>
+    <string name="messages_info_not_default">Messages isn\'t your default SMS app, so new texts go to your other app first and can\'t be marked read here. Reading and sending still work.</string>
     <string name="messages_info_contacts">Allow contacts from Options to show names beside your texts.</string>
     <string name="messages_empty">No conversations yet</string>
     <string name="messages_back">Back</string>

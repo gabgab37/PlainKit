@@ -17,7 +17,7 @@
     <string name="files_permission">Archivos muestra tus fotos, vídeos, música y descargas. Android pregunta una vez antes de que una app pueda verlos. Las carpetas que añadas con Explorar funcionan sin ello.</string>
     <string name="files_needs_access">Requiere acceso</string>
     <string name="files_folder">Carpeta</string>
-    <string name="files_on_sidephone">En el Sidephone</string>
+    <string name="files_on_sidephone">En el teléfono</string>
     <string name="files_free">%1$s libres</string>
     <string name="files_add_folder">Añade una carpeta</string>
     <string name="files_nothing_here">No hay nada aquí</string>

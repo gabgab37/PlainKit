@@ -1,54 +1,52 @@
 # Plainkit
 
-Plainkit is a fork of [Sidekit](https://github.com/HarlenPostill/Sidekit) by Harlen Postill, made for
-the Qin F21 Pro on Dumber OS: it recognises the Qin keypad, opens Dumber OS's own apps in its design,
-follows Android 14's Material You theme (plus Qin white and Qin black) and lets you choose the
-interface size. The rest of this file describes Sidekit, which Plainkit builds on.
+Plainkit is a home-screen launcher and suite of keypad-first apps for the Qin F21 Pro on Dumber OS.
+It recognises the Qin keypad, opens Dumber OS's own apps in its design, follows Android 14's
+Material You theme (plus Qin white and Qin black) and lets you choose the interface size. Every app
+works with the keypad, the D-pad and the touchscreen.
 
-Sidekit is a home-screen launcher and suite of apps for the Sidephone, the
-keypad Android phone. One APK puts a launcher and two dozen keypad-first apps on the phone: messages,
-notes, contacts, mail, maps, music, a browser, banking and more. Every app is designed to work on the
-T9 or Mini QWERTY keypad, the D-pad and the touchscreen.
+Plainkit is a fork of [Sidekit](https://github.com/HarlenPostill/Sidekit) by Harlen Postill.
 
-![Sidekit launcher](app/screenshots/launcher_grid_53-1129.png)
+![Plainkit launcher](app/screenshots/launcher_grid_53-1129.png)
 
 ## Install
 
 You need a phone running Android 12 (API 31) or later.
 
-1. Download the `.apk` from the [latest release](https://github.com/HarlenPostill/Sidekit/releases/latest).
-2. Open it on the phone and allow installs from that source, or install it from a computer with
-   `adb install -r <file>.apk`.
-3. Go home and choose **Sidekit** as the Home app.
+1. Build the `.apk` (see below) and install it from a computer with `adb install -r <file>.apk`.
+2. Go home and choose **Plainkit** as the Home app.
+3. In Accessibility, turn on **Plainkit keypad** and **Plainport projection**.
 
-First launch opens a short setup that covers the Home app, case colour, layout, permissions and the
+First launch opens a short setup that covers the Home app, theme, layout, permissions and the
 keypad. [docs/onboarding.md](docs/onboarding.md) describes each step.
 
 ## What's inside
 
 | | |
 | --- | --- |
-| Communication | Sidemessage (SMS/MMS), Phonebook, Mail (IMAP/SMTP) |
-| Productivity | Sidenotes, Sideticks, Calendar, Calculator, Clock, Files, Vault |
-| Out and about | Maps, Trip Planning, Sideweather, Compass, Translate, Web browser |
+| Communication | Messages (SMS/MMS), Phonebook, Mail (IMAP/SMTP) |
+| Productivity | Notes, Reminders, Calendar, Calculator, Clock, Files, Vault |
+| Out and about | Maps, Trip Planning, Weather, Compass, Translate, Web browser |
 | Media | Photos, Camera, Music, Video |
-| More | Banking (Up, read-only), Health, Settings, Apps, Sideport |
+| More | Banking (Up, read-only), Health, Settings, Apps, Plainport |
 
-Sideport opens other Android apps inside Sidekit's design. Accounts are optional: every app works
-without one, and Mail and Banking only connect when you add your own details.
+On Dumber OS, Messages, Phonebook and Clock open the system apps, and Camera and Photos open Aperture
+and Glimpse. Plainport opens other Android apps, such as Telegram, inside Plainkit's design.
+Accounts are optional: every app works without one, and Mail and Banking only connect when you add
+your own details.
 
 ## Build from source
 
 Requirements: JDK 21 and the Android SDK (compile SDK 37). Android Studio sets up both.
 
 ```bash
-git clone https://github.com/HarlenPostill/Sidekit.git
-cd Sidekit
+git clone https://github.com/gabgab37/PlainKit.git
+cd PlainKit
 ./gradlew :app:assembleDebug
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/`. It installs as `hrln.interactive.sidekit.dev`
-next to a release build.
+The debug APK is written to `app/build/outputs/apk/debug/`. It installs as
+`io.github.gabgab37.plainkit.dev` next to a release build.
 
 ### Project layout
 
@@ -56,39 +54,29 @@ next to a release build.
 | --- | --- |
 | `app/` | The launcher and every built-in app (`app/src/main/java/hrln/interactive/sidekit/apps/`) |
 | `sidekit/` | The shared design system: theme, components, action bar, keypad input and the T9 dictionary |
-| `app/screenshots/` | Roborazzi screenshots of each screen at the Sidephone canvas size |
+| `app/screenshots/` | Roborazzi screenshots of each screen at a 480x640 canvas |
 | `docs/` | Setup, keypad mapping, service integrations and CI notes |
-| `site/` | The setup guide web page |
 | `tools/`, `scripts/` | The T9 word-list builder and a transit API probe |
+
+Kotlin packages and module names keep Sidekit's names so upstream changes can still be merged.
 
 ### Checks
 
-These are the same checks CI runs on every pull request ([docs/ci.md](docs/ci.md)):
-
 ```bash
-./gradlew spotlessApply spotlessCheck   # ktlint, on files changed since main
 ./gradlew testDebugUnitTest             # JVM, Robolectric and screenshot tests
 ./gradlew lintDebug
 ./gradlew :app:assembleDebug :app:assembleRelease
 ```
 
-The unit tests re-record the screenshots in `app/screenshots/`. Commit only the ones for screens you
-changed.
-
-## Contributing
-
-Issues and pull requests are welcome. Branch from `main`, keep each PR focused, and fill in the
-[pull request template](.github/pull_request_template.md). App changes need testing on a physical
-device before they merge.
+The unit tests re-record the screenshots in `app/screenshots/`.
 
 ## Docs
 
 - [Setup and launcher search](docs/onboarding.md)
 - [Keypad mapping](docs/keypad-mapping.md)
 - [Service integrations](docs/integrations.md)
-- [Continuous integration](docs/ci.md)
 
 ## License
 
-[MIT](LICENSE). The T9 word list is derived from FrequencyWords (CC BY-SA 4.0); see
+[MIT](LICENSE), from Sidekit. The T9 word list is derived from FrequencyWords (CC BY-SA 4.0); see
 [sidekit/src/main/assets/t9/NOTICE](sidekit/src/main/assets/t9/NOTICE).

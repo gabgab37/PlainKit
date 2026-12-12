@@ -17,7 +17,7 @@
     <string name="files_permission">Dateien zeigt deine Fotos, Videos, Musik und Downloads. Android fragt einmal, bevor eine App sie sehen darf. Ordner, die du mit Durchsuchen hinzufügst, gehen auch ohne.</string>
     <string name="files_needs_access">Zugriff nötig</string>
     <string name="files_folder">Ordner</string>
-    <string name="files_on_sidephone">Auf dem Sidephone</string>
+    <string name="files_on_sidephone">Auf dem Telefon</string>
     <string name="files_free">%1$s frei</string>
     <string name="files_add_folder">Ordner hinzufügen</string>
     <string name="files_nothing_here">Hier ist nichts</string>

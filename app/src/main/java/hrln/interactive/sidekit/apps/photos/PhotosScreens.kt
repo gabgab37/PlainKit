@@ -144,7 +144,7 @@ fun AlbumScreen(
     )
 }
 
-/** 4-column grid of 104-high tiles, faded per row as in the mocks. Thumbnails load as rows appear. */
+/** 4-column grid of 104-high tiles. Thumbnails load as rows appear. */
 @Composable
 private fun PhotoGridScreen(
     title: String,

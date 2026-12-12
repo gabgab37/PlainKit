@@ -15,6 +15,7 @@
     <string name="settings_theme_dark">Oscuro</string>
     <string name="settings_theme_qin_white">Qin blanco</string>
     <string name="settings_theme_qin_black">Qin negro</string>
+    <string name="settings_sort_alphabetically">Orden alfabético</string>
     <string name="settings_on">Sí</string>
     <string name="settings_off">No</string>
     <string name="settings_home_app">App de inicio</string>
@@ -95,5 +96,9 @@
     <!-- Keypad accessibility service (English in values/strings.xml). -->
     <string name="keypad_service_label">Teclado de Plainkit</string>
     <string name="keypad_service_summary">Convierte la tecla superior izquierda en Atrás (mantenla para el teléfono)</string>
-    <string name="keypad_service_description">Convierte la tecla superior izquierda del teclado del Sidephone en una tecla Atrás en todas las apps. Al mantenerla pulsada se abre la app de teléfono. Plainkit solo vigila esa tecla; no lee la pantalla ni nada de lo que escribes.</string>
+    <string name="keypad_service_description">Convierte la tecla superior izquierda del teclado en una tecla Atrás en todas las apps. Al mantenerla pulsada se abre la app de teléfono. Plainkit solo vigila esa tecla; no lee la pantalla ni nada de lo que escribes.</string>
+    <string name="settings_dock">Dock</string>
+    <string name="settings_dock_intro">Elige hasta cuatro apps para la barra inferior del inicio. OK añade una app o la quita.</string>
+    <string name="settings_dock_place">Puesto %1$d</string>
+    <string name="settings_dock_full">El dock tiene cuatro apps. Quita una primero.</string>
 </resources>

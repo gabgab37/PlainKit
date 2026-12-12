@@ -46,7 +46,9 @@ object SidekitStores {
         val requested = SidekitConfigClient.authorityFrom(intent)
         // A Sidekit build is never its own host: its provider is read-only, so host-backed stores
         // would silently drop every keypad and theme change the user makes inside Sidekit.
-        val authority = SidekitConfigClient.hostAuthority(context, requested)
+        // A fork under its own application id is a host too, so check for its provider, not its name.
+        val isHost = context.packageManager.resolveContentProvider(SidekitContract.authorityForPackage(context.packageName), 0) != null
+        val authority = if (isHost) null else SidekitConfigClient.hostAuthority(context, requested)
             ?.takeIf { SidekitContract.packageForAuthority(it) != context.packageName }
         // A provider can advertise a compatible schema and still fail to return a snapshot (for
         // example, a partially installed or broken host). Treat that as no host, not as an empty

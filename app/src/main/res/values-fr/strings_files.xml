@@ -17,7 +17,7 @@
     <string name="files_permission">Fichiers liste vos photos, vidéos, musique et téléchargements. Android demande une fois avant qu\'une app puisse les voir. Les dossiers ajoutés avec Parcourir s\'en passent.</string>
     <string name="files_needs_access">Accès requis</string>
     <string name="files_folder">Dossier</string>
-    <string name="files_on_sidephone">Sur le Sidephone</string>
+    <string name="files_on_sidephone">Sur le téléphone</string>
     <string name="files_free">%1$s libres</string>
     <string name="files_add_folder">Ajouter un dossier</string>
     <string name="files_nothing_here">Rien ici</string>

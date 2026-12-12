@@ -16,6 +16,7 @@
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_theme_qin_white">Qin white</string>
     <string name="settings_theme_qin_black">Qin black</string>
+    <string name="settings_sort_alphabetically">Alphabetical order</string>
     <string name="settings_on">On</string>
     <string name="settings_off">Off</string>
     <string name="settings_home_app">Home app</string>
@@ -106,4 +107,8 @@
     <string name="settings_arrange_select">: Select App</string>
     <!-- Follows the Up / Down key caps. -->
     <string name="settings_arrange_move">: Move App</string>
+    <string name="settings_dock">Dock</string>
+    <string name="settings_dock_intro">Pick up to four apps for the bar at the bottom of home. OK adds an app or takes it out.</string>
+    <string name="settings_dock_place">Place %1$d</string>
+    <string name="settings_dock_full">The dock holds four apps. Take one out first.</string>
 </resources>

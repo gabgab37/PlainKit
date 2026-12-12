@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Sidenotes app. Sidenote(s) is the product name and stays as is. Note text is data, not strings. -->
 <resources>
-    <string name="notes_title">Mes Sidenotes</string>
-    <string name="notes_new">Nouvelle Sidenote</string>
+    <string name="notes_title">Mes notes</string>
+    <string name="notes_new">Nouvelle note</string>
     <string name="notes_undo_delete">Annuler la suppression de la note</string>
     <string name="notes_untitled">Sans titre</string>
     <string name="notes_delete_named">Supprimer %1$s</string>
-    <string name="notes_empty_title">Aucune Sidenote</string>
+    <string name="notes_empty_title">Aucune note</string>
     <string name="notes_empty_body">Vos notes apparaîtront ici</string>
     <string name="notes_delete">Supprimer la note</string>
     <string name="notes_save_and_back">Enregistrer et revenir</string>

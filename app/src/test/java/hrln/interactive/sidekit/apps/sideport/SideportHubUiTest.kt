@@ -23,7 +23,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** A ported app's hub: the app header, its chats and media, and Remove/Uninstall in Options. */
+/** A ported app's hub: the app header, its chats and media, Remove as a row and Uninstall in Options. */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [31])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -76,23 +76,23 @@ class SideportHubUiTest {
         compose.onNodeWithText("com.example.chat").assertExists()
         compose.onNodeWithText("App info").assertExists()
         compose.onNodeWithText("Open as").assertExists()
-        compose.onNodeWithText("Remove from Sideport").assertDoesNotExist()
+        compose.onNodeWithText("Remove from Plainport").assertExists()
         compose.onNodeWithText("Uninstall app").assertDoesNotExist()
         compose.onNodeWithText("App info").performClick()
         assertEquals(listOf("info"), calls)
     }
 
-    @Test fun `an app opened as Original can turn off its Sidekit button`() {
+    @Test fun `an app opened as Original can turn off its Plainkit button`() {
         show(installed().copy(app = app.copy(mode = PortMode.Original)))
-        compose.onNodeWithText("Sidekit button").assertExists()
+        compose.onNodeWithText("Plainkit button").assertExists()
         compose.onNodeWithText("On").assertExists()
-        compose.onNodeWithText("Sidekit button").performClick()
+        compose.onNodeWithText("Plainkit button").performClick()
         assertEquals(listOf("button"), calls)
     }
 
-    @Test fun `the Sidekit button row only shows for Original`() {
+    @Test fun `the Plainkit button row only shows for Original`() {
         show(installed())
-        compose.onNodeWithText("Sidekit button").assertDoesNotExist()
+        compose.onNodeWithText("Plainkit button").assertDoesNotExist()
     }
 
     @Test fun `a message replaces the bar and dismisses on tap`() {
@@ -116,8 +116,7 @@ class SideportHubUiTest {
 
     @Test fun `remove asks for confirmation in the action bar and can be cancelled`() {
         show(installed())
-        compose.runOnIdle { chrome.toggleOptions() }
-        compose.onNodeWithText("Remove from Sideport").performClick()
+        compose.onNodeWithText("Remove from Plainport").performClick()
         compose.onRoot().captureRoboImage("screenshots/sideport_hub_confirm.png")
         compose.onNodeWithText("Cancel").assertExists()
         compose.onNodeWithText("Remove").assertExists()
@@ -128,8 +127,7 @@ class SideportHubUiTest {
 
     @Test fun `confirming remove takes the app out of Sideport`() {
         show(installed())
-        compose.runOnIdle { chrome.toggleOptions() }
-        compose.onNodeWithText("Remove from Sideport").performClick()
+        compose.onNodeWithText("Remove from Plainport").performClick()
         compose.onNodeWithText("Remove").performClick()
         assertEquals(listOf("remove"), calls)
     }
@@ -145,21 +143,20 @@ class SideportHubUiTest {
         compose.onNodeWithText("Cancel").assertDoesNotExist()
     }
 
-    @Test fun `Options holds only the destructive actions`() {
+    @Test fun `Options holds only Uninstall`() {
         show(installed())
         compose.runOnIdle { chrome.toggleOptions() }
-        // App info stays a single row; Options adds only the destructive actions.
+        // App info and Remove stay single rows; Options adds only Uninstall.
         compose.onAllNodesWithText("App info").assertCountEquals(1)
-        compose.onNodeWithText("Remove from Sideport").assertExists()
+        compose.onAllNodesWithText("Remove from Plainport").assertCountEquals(1)
         compose.onNodeWithText("Uninstall app").assertExists()
     }
 
     @Test fun `an app that is gone has no App info row or Uninstall`() {
         show(SideportHubUiState(app, version = null))
         compose.onNodeWithText("App info").assertDoesNotExist()
-        compose.runOnIdle { chrome.toggleOptions() }
         compose.onNodeWithText("Uninstall app").assertDoesNotExist()
-        compose.onNodeWithText("Remove from Sideport").assertExists()
+        compose.onNodeWithText("Remove from Plainport").assertExists()
     }
 
     @Test fun `an app that is no longer installed says so and offers only Remove`() {
@@ -168,7 +165,6 @@ class SideportHubUiTest {
         compose.onNodeWithText("Open as").assertDoesNotExist()
         compose.onNodeWithText("Uninstall app").assertDoesNotExist()
         compose.onRoot().captureRoboImage("screenshots/sideport_hub_missing.png")
-        compose.runOnIdle { chrome.toggleOptions() }
-        compose.onNodeWithText("Remove from Sideport").assertExists()
+        compose.onNodeWithText("Remove from Plainport").assertExists()
     }
 }

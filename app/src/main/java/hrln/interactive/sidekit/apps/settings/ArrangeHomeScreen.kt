@@ -1,5 +1,6 @@
 package hrln.interactive.sidekit.apps.settings
 
+import hrln.interactive.sidekit.apps.sideport.registry.DumberApps
 import android.view.KeyEvent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -69,7 +70,7 @@ internal fun ArrangeHomeScreen(back: () -> Unit) {
     val installed by remember { repository.apps }.collectAsStateWithLifecycle(emptyList())
     val native = rememberNativeApps()
     val subsById = remember(SubApp.entries) { SubApp.entries.associateBy { it.visibilityId() } }
-    val portedById = remember(ported) { ported.associateBy { it.visibilityId() } }
+    val portedById = remember(ported) { DumberApps.replacedPackages(context).let { r -> ported.filter { it.packageName !in r } }.associateBy { it.visibilityId() } }
     val nativeById = remember(native) { native.associateBy { it.visibilityId } }
     // Only directly-pinned installed apps belong here; unpinned installed apps are not home entries.
     val installedById = remember(installed, ported, native) {

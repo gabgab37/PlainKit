@@ -2,7 +2,7 @@
 <!-- Sidekit SDK: shared case-colour picker, keypad guide and keypad mapping. Names start with sk_ (the library's resourcePrefix). -->
 <resources>
     <!-- Case-colour picker. -->
-    <string name="sk_sdk_case_colour_intro">Passend zu deiner Sidephone-Hülle</string>
+    <string name="sk_sdk_case_colour_intro">Passend zu deiner Handyhülle</string>
     <string name="sk_sdk_case_colour_original">Original-Blau</string>
     <string name="sk_sdk_case_colour_active">Aktiv: %1$s</string>
     <!-- Keypad guide: key names sit on small tiles (up to five per row), so keep them short. -->
@@ -76,7 +76,7 @@
     <string name="sk_sdk_mapping_custom">Eigene</string>
     <string name="sk_sdk_mapping_layout">Layout</string>
     <string name="sk_sdk_mapping_tester">Tastentest</string>
-    <string name="sk_sdk_mapping_automatic_note">Plainkit erkennt Sidephone-Tastaturmodule an ihren Tasten. Wähle Eigene für eine unbekannte Tastatur oder um Tasten zu verschieben.</string>
+    <string name="sk_sdk_mapping_automatic_note">Plainkit erkennt Tastaturmodule an ihren Tasten. Wähle Eigene für eine unbekannte Tastatur oder um Tasten zu verschieben.</string>
     <string name="sk_sdk_mapping_custom_note">Die Erkennung ist pausiert. Wähle eine Taste, um Plainkit zu zeigen, welcher Knopf dafür gilt. Unveränderte Tasten funktionieren wie bisher.</string>
     <string name="sk_sdk_mapping_default">Standard</string>
     <!-- Learning a key. -->

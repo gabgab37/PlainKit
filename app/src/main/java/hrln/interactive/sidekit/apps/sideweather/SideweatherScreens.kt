@@ -50,7 +50,7 @@ fun SideweatherHomeScreen(
     options: List<SideAction> = emptyList()
 ) {
     SidekitScaffold(
-        title = "Sideweather",
+        title = stringResource(R.string.shell_app_sideweather),
         options = options,
         actions = listOf(SideAction.back("back", stringResource(R.string.weather_hourly), onHourly), SideAction.forward("forward", stringResource(R.string.weather_five_days), onFiveDay))
     ) { padding ->

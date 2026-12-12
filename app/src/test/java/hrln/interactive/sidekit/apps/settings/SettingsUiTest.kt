@@ -34,7 +34,8 @@ class SettingsUiTest {
         compose.setContent { hrln.interactive.sidekit.design.canvas.SidekitCanvas { SettingsHome(onHome = {}, onAbout = {}) } }
         compose.mainClock.advanceTimeBy(1000)
         listOf(ThemeMode.Light, ThemeMode.Dark, ThemeMode.QinWhite, ThemeMode.QinBlack, ThemeMode.System).forEach { next ->
-            compose.onNodeWithText("Theme").performClick()
+            // The row can sit under the action bar on this canvas, so trigger it by its click action.
+            compose.onNodeWithText("Theme").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
             compose.runOnIdle { assertEquals(next, SidekitPreferences(context).themeMode) }
         }
     }

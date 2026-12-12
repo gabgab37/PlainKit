@@ -27,7 +27,7 @@ fun SidekitTheme(
 ) {
     // Default action labels are built outside composition; they read the current language here.
     SidekitStrings.attach(LocalContext.current.resources)
-    SidekitFocus.ring = colors.light
+    SidekitFocus.veil = colors.light
     CompositionLocalProvider(
         LocalSidekitColors provides colors,
         LocalSidekitTypography provides typography,

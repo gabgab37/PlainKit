@@ -12,8 +12,8 @@ import org.json.JSONArray
  * The launcher's home order, stored as stable app IDs.
  *
  * A single ordered home list drives everything: both the grid and the list render from the same
- * home order, and the dock is derived as the **first [DOCK_MAX] apps** of that order (no separate
- * pinned set — reordering an app into/out of the top four changes the dock). IDs are the existing
+ * home order, and the dock is the **first [DOCK_MAX] apps** of that order unless apps were chosen for
+ * it in Settings ([chosenDock]). IDs are the existing
  * launcher ids (`builtin:Name` for Sidekit apps, `ported:package` for Sideport apps,
  * `native:package` for apps installed with the Sidekit SDK, and
  * `installed:serial:package/activity` for installed apps pinned to start without Sideport).
@@ -100,16 +100,29 @@ class HomePreferences(context: Context) {
         return stored.filter { it in knownSet } + known.filter { it !in stored }
     }
 
-    /** The dock is derived: the first [DOCK_MAX] apps of the resolved home order. */
-    fun dockFor(known: Iterable<String>): List<String> = homeOrderFor(known).take(DOCK_MAX)
+    /** The apps chosen for the dock in Settings, in order, or null when none were chosen. */
+    val chosenDock: List<String>?
+        get() = if (prefs.contains(KEY_DOCK)) read(KEY_DOCK, emptyList()) else null
 
-    /** True when [id] is one of the first [DOCK_MAX] apps of the stored home order. */
-    fun isInDock(id: String): Boolean = homeOrder.indexOf(id) in 0 until DOCK_MAX
+    /** Sets the dock to [ids] (at most [DOCK_MAX]); null goes back to the first apps of the order. */
+    fun saveDock(ids: List<String>?) {
+        if (ids == null) prefs.edit().remove(KEY_DOCK).apply() else write(KEY_DOCK, ids.take(DOCK_MAX))
+    }
+
+    /** The chosen dock among [known], or else the first [DOCK_MAX] apps of the resolved home order. */
+    fun dockFor(known: Iterable<String>): List<String> {
+        val chosen = chosenDock ?: return homeOrderFor(known).take(DOCK_MAX)
+        val knownSet = known.toSet()
+        return chosen.filter { it in knownSet }
+    }
+
+    /** True when [id] is in the dock as stored (the chosen one, or the first apps of the order). */
+    fun isInDock(id: String): Boolean = chosenDock?.contains(id) ?: (homeOrder.indexOf(id) in 0 until DOCK_MAX)
 
     /** Registers a change listener for home order writes; returns an unregister call. */
     fun observe(onChange: () -> Unit): () -> Unit {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-            if (key == KEY_HOME_ORDER || key == null) onChange()
+            if (key == KEY_HOME_ORDER || key == KEY_DOCK || key == null) onChange()
         }
         prefs.registerOnSharedPreferenceChangeListener(listener)
         return { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
@@ -140,6 +153,7 @@ class HomePreferences(context: Context) {
         const val INSTALLED_PREFIX = "installed:"
 
         private const val KEY_HOME_ORDER = "home_order"
+        private const val KEY_DOCK = "dock"
     }
 }
 

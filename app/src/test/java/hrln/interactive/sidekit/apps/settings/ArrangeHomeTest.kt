@@ -82,7 +82,7 @@ class ArrangeHomeTest {
         compose.onNodeWithText("Down").assertIsDisplayed()
         compose.onNodeWithText(": Move App").assertIsDisplayed()
         compose.onAllNodesWithText("In dock").assertCountEquals(HomePreferences.DOCK_MAX)
-        SubApp.dock.forEach { compose.onNodeWithText(it.label).assertIsDisplayed() }
+        SubApp.dock.forEach { compose.onNodeWithText(it.label(androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>())).assertIsDisplayed() }
         compose.onNodeWithText("Photos").assertExists()
         compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Sideplay"))
         compose.onNodeWithText("Sideplay").assertIsDisplayed()
@@ -91,10 +91,10 @@ class ArrangeHomeTest {
     @Test
     fun `move arrows appear only on the selected row`() {
         arrange()
-        compose.onNodeWithContentDescription("Move Sidenotes up").assertDoesNotExist()
-        compose.onNodeWithText("Sidenotes").performClick()
-        compose.onNodeWithContentDescription("Move Sidenotes up").assertExists()
-        compose.onNodeWithContentDescription("Move Sidenotes down").assertExists()
+        compose.onNodeWithContentDescription("Move Notes up").assertDoesNotExist()
+        compose.onNodeWithText("Notes").performClick()
+        compose.onNodeWithContentDescription("Move Notes up").assertExists()
+        compose.onNodeWithContentDescription("Move Notes down").assertExists()
         compose.onNodeWithContentDescription("Move Photos up").assertDoesNotExist()
     }
 
@@ -103,35 +103,35 @@ class ArrangeHomeTest {
         arrangeWithKeypad()
 
         // Nothing is selected: Up/Down only move focus, exactly like the home app list.
-        compose.onNodeWithText("Sidemessage").assertIsFocused()
+        compose.onNodeWithText("Messages").assertIsFocused()
         compose.onRoot().performKeyInput { pressKey(Key.DirectionDown) }
         compose.waitForIdle()
-        compose.onNodeWithText("Sidenotes").assertIsFocused()
-        compose.onNodeWithContentDescription("Move Sidenotes up").assertDoesNotExist()
+        compose.onNodeWithText("Notes").assertIsFocused()
+        compose.onNodeWithContentDescription("Move Notes up").assertDoesNotExist()
 
         compose.onRoot().performKeyInput { pressKey(Key.DirectionDown) }
         compose.waitForIdle()
-        compose.onNodeWithText("Sideticks").assertIsFocused()
+        compose.onNodeWithText("Reminders").assertIsFocused()
 
         // Confirm selects the focused app; from then on Up/Down move it instead of moving focus.
         compose.onRoot().performKeyInput { pressKey(Key.Enter) }
         compose.waitForIdle()
-        compose.onNodeWithContentDescription("Move Sideticks up").assertExists()
+        compose.onNodeWithContentDescription("Move Reminders up").assertExists()
         compose.onRoot().performKeyInput { pressKey(Key.DirectionDown) }
         compose.waitForIdle()
-        compose.onNodeWithText("Sideticks").assertIsFocused()
-        compose.onNodeWithContentDescription("Move Sideticks up").assertExists()
+        compose.onNodeWithText("Reminders").assertIsFocused()
+        compose.onNodeWithContentDescription("Move Reminders up").assertExists()
 
         // Confirm on the selected row deselects, and the keypad browses freely again.
         compose.onRoot().performKeyInput { pressKey(Key.Enter) }
         compose.waitForIdle()
-        compose.onNodeWithContentDescription("Move Sideticks up").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Move Reminders up").assertDoesNotExist()
     }
 
     @Test
     fun `keypad can reach the hint above the first app`() {
         arrangeWithKeypad()
-        compose.onNodeWithText("Sidemessage").assertIsFocused()
+        compose.onNodeWithText("Messages").assertIsFocused()
 
         compose.onRoot().performKeyInput { pressKey(Key.DirectionUp) }
         compose.waitForIdle()
@@ -139,14 +139,14 @@ class ArrangeHomeTest {
 
         compose.onRoot().performKeyInput { pressKey(Key.DirectionDown) }
         compose.waitForIdle()
-        compose.onNodeWithText("Sidemessage").assertIsFocused()
+        compose.onNodeWithText("Messages").assertIsFocused()
     }
 
     @Test
     fun `hidden apps are omitted from the rearrangement list`() {
         SidekitPreferences(context).hiddenApps = setOf("builtin:Sidenotes")
         arrange()
-        compose.onNodeWithText("Sidenotes").assertDoesNotExist()
-        compose.onNodeWithText("Sidemessage").assertExists()
+        compose.onNodeWithText("Notes").assertDoesNotExist()
+        compose.onNodeWithText("Messages").assertExists()
     }
 }
